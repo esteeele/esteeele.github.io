@@ -1,5 +1,3 @@
-# I am not Nietzsche’s last man  
-  
 > "What is love? What is creation? What is longing? What is a star? — so asks the Last Man, and blinks."
 > 
 > "We have invented happiness" say the Last Men, and they blink.*  
