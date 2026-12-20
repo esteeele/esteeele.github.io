@@ -59,7 +59,7 @@ I was a Heming-fan in my teens but haven't really engaged with his works for a l
 
 _The Old Man and the Sea_ is different as its a blatantly allegorical novella about a Cuban man - Santiago - who sets out to sea, battles a pinche pezote (big fish), catches it, thinks to himself about when he beat a man in a 24hr arm wrestling match, then on the way home sharks come and eat the fish so he returns with a skeleton. He arrives despondent but his friends are amazed and impressed. He sets out to sea again with a surrogate son figure. Curtains.
 
-There's in essence nothing to it. I think it's about the importance of persevering through struggles to achieve some goal, but realising that true enlightenment is that the goal was never the point. The path we take to the goal is the point, and the connections we have are the point. Santiago earned the respect and awe of his fellow fishermen for catching the fish at all, even if its saleable flesh was gone.
+There's in essence nothing to it. I think it's about the importance of persevering through struggles to achieve some goal, but realising that true enlightenment is that the goal was never the point. The path we take to the goal and the connections we make on the way are the point. Santiago earned the respect and awe of his fellow fishermen for catching the fish at all, even if its saleable flesh was gone.
 
 ## No. 1: The Remains of the Day: Kazuo Ishiguro
 
@@ -92,7 +92,7 @@ While these are utterly extreme examples we can see them today - Mr Stevens coul
 
 If I took anything to heart that's relevant to my own life it is
  - Meaning comes from connection with others: Santiago with 'the boy', Lorena with Clara in Lonesome Dove, Miss Kenton with her family 
- - Self sacrifice only matters if you believe in what you are sacrificing for - Gus would die to rescue Lorena, Santiago to become a legend, Mr Stevens' regrets his because he didn't believe in many of Darlington's actions
+ - Self sacrifice only matters if you believe in what you are sacrificing for - Gus would die to rescue Lorena, Santiago to become a legend but Mr Stevens regrets his because he didn't believe in many of Darlington's actions
  - Excellence is still worth pursuing but not at the expense of your own life
 
 
