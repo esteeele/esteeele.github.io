@@ -53,7 +53,7 @@ I also played Red Dead Redemption this year - a game that heavily leans on this 
 I'd strongly recommend it to anyone who's fallen out with reading (sorry, but especially for men) perhaps all the way since childhood. There's almost nothing I'd change about the novel - it ranges from the heights of the genuine heroism of the pioneers on the American west but tempers them with the regret, failure and pride of the real and flawed men behind the legends.
 
 Spoilers: The scene where Gus kills his horse to use the blood to deter the charging Indians then uses the carcass as cover is the most intense and badass thing I've ever read. The whole time [Theme From Red Dead Redemption](https://open.spotify.com/track/4BL3XnXe40ZS2YuRXWS4wX?si=ce7a41446f1e4fe8) was playing in my head. 
-## No. 2: The Old Man and the Sea - Ernest Hemingway 
+### No. 2: The Old Man and the Sea - Ernest Hemingway 
 
 I was a Heming-fan in my teens but haven't really engaged with his works for a long time. My favourites were _A farewell to arms_ and _For Whom the Bell Tolls_ - there's something about the plain and simple language Hemingway uses and the pragmatic and quietly brave people in his stories that makes them deceptively affecting. For men of that generation who lived in a rougher world there's something that feels quite True about the depictions of men in stressful situations just getting on with it. 
 
@@ -61,7 +61,7 @@ _The Old Man and the Sea_ is different as its a blatantly allegorical novella ab
 
 There's in essence nothing to it. I think it's about the importance of persevering through struggles to achieve some goal, but realising that true enlightenment is that the goal was never the point. The path we take to the goal and the connections we make on the way are the point. Santiago earned the respect and awe of his fellow fishermen for catching the fish at all, even if its saleable flesh was gone.
 
-## No. 1: The Remains of the Day: Kazuo Ishiguro
+### No. 1: The Remains of the Day: Kazuo Ishiguro
 
 I don't want to spoil anything about this book. I think you just need to read it straight through. I picked it up in a WHSmith to read on holiday with no expectations other than that I'd heard of it. 
 
@@ -73,7 +73,7 @@ Every single word of this novel feels perfectly chosen, every scene perfectly pa
 
 Emotional repression is a hell of a thing. Lord knows I've experienced enough it in my own life. I cannot recommend this novel highly enough. Or just watch the film or something. 
 
-### Personal Reflections on my top three (light spoilers)
+#### Personal Reflections on my top three (light spoilers)
 
 My top three all explore themes of ageing men who've devoted themselves to excellence but encounter situations that challenge this. 
 - Captain Call in Lonesome Dove - who turns around after finally achieving his quest to reach Montana, a quest that got many men killed and heads right back to where he started from. 
