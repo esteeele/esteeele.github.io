@@ -73,7 +73,7 @@ Every single word of this novel feels perfectly chosen, every scene perfectly pa
 
 Emotional repression is a hell of a thing. Lord knows I've experienced enough it in my own life. I cannot recommend this novel highly enough. Or just watch the film or something. 
 
-#### Personal Reflections on my top three (light spoilers)
+#### Personal Reflections on my top three (this will make the most sense if you've read them)
 
 My top three all explore themes of ageing men who've devoted themselves to excellence but encounter situations that challenge this. 
 - Captain Call in Lonesome Dove - who turns around after finally achieving his quest to reach Montana, a quest that got many men killed and heads right back to where he started from. 
