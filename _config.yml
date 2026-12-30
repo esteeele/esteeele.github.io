@@ -36,6 +36,7 @@ header_pages:
   - about.markdown
   - mars.html
   - ego-free-journal.html
+  - urban-geography-quiz.html
 
 minima:
   skin: solarized-light
