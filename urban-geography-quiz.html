@@ -83,7 +83,6 @@ permalink: /urban-geography/
     <button class="action-button dialog-action" id="gotIt">GOT IT <span>↗</span></button>
   </dialog>
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="{{ '/assets/urban-geography/countries-50m.js' | relative_url }}"></script>
   <script>
 const placePools={
  british:[
@@ -101,7 +100,31 @@ const placePools={
   ['Pitlochry',56.7051,-3.7343],['St Andrews',56.3398,-2.7967],
   ['Dumfries',55.0709,-3.6051],['Killarney',52.0599,-9.5044],
   ['Waterford',52.2593,-7.1101],['Sligo',54.2766,-8.4761],
-  ['Brecon',51.9461,-3.3889],['Cirencester',51.7190,-1.9682]
+  ['Brecon',51.9461,-3.3889],['Cirencester',51.7190,-1.9682],
+  ['Inverness',57.4778,-4.2247],['Aberdeen',57.1497,-2.0943],
+  ['Dundee',56.4620,-2.9707],['Perth',56.3950,-3.4308],
+  ['Stirling',56.1165,-3.9369],['Melrose',55.5988,-2.7219],
+  ['Berwick-upon-Tweed',55.7707,-2.0054],['Alnwick',55.4134,-1.7069],
+  ['Durham',54.7753,-1.5849],['Scarborough',54.2797,-0.4044],
+  ['Ripon',54.1380,-1.5240],['York',53.9591,-1.0815],
+  ['Kendal',54.3285,-2.7463],['Lancaster',54.0466,-2.8007],
+  ['Chester',53.1934,-2.8931],['Conwy',53.2800,-3.8295],
+  ['Aberystwyth',52.4153,-4.0829],['Hay-on-Wye',52.0750,-3.1260],
+  ['Ludlow',52.3679,-2.7192],['Stratford-upon-Avon',52.1917,-1.7083],
+  ['Lincoln',53.2307,-0.5406],['Stamford',52.6524,-0.4789],
+  ['Norwich',52.6309,1.2974],['Bury St Edmunds',52.2474,0.7183],
+  ['Canterbury',51.2802,1.0789],['Chichester',50.8376,-0.7749],
+  ['Dorchester',50.7112,-2.4412],['Exeter',50.7184,-3.5339],
+  ['Dartmouth',50.3516,-3.5786],['Westport',53.8000,-9.5167],
+  ['Belfast',54.5973,-5.9301],['Derry',54.9966,-7.3086],
+  ['Portrush',55.2039,-6.6525],['Kilkenny',52.6541,-7.2448],
+  ['Dingle',52.1408,-10.2689],['Kinsale',51.7059,-8.5222],
+  ['St Davids',51.8812,-5.2660],['Tenby',51.6725,-4.7037],
+  ['Llandudno',53.3241,-3.8276],['Caernarfon',53.1394,-4.2738],
+  ['Gloucester',51.8642,-2.2382],['Bath',51.3758,-2.3599],
+  ['Oxford',51.7520,-1.2577],['Cambridge',52.2053,0.1218],
+  ['Ely',52.3994,0.2624],['Beverley',53.8419,-0.4270],
+  ['Carlisle',54.8925,-2.9329],['Kirkwall',58.9810,-2.9597]
  ],
  european:[
   ['Vienna',48.2082,16.3738],['Amsterdam',52.3676,4.9041],
@@ -118,7 +141,31 @@ const placePools={
   ['Galway',53.2707,-9.0568],['Bergen',60.3913,5.3221],
   ['Gothenburg',57.7089,11.9746],['Malmö',55.6050,13.0038],
   ['Ljubljana',46.0569,14.5058],['Split',43.5081,16.4402],
-  ['Kraków',50.0647,19.9450],['Gdańsk',54.3520,18.6466]
+  ['Kraków',50.0647,19.9450],['Gdańsk',54.3520,18.6466],
+  ['Lisbon',38.7223,-9.1393],['Valencia',39.4699,-0.3763],
+  ['Córdoba',37.8882,-4.7794],['Toledo',39.8628,-4.0273],
+  ['Toulouse',43.6047,1.4442],['Bordeaux',44.8378,-0.5792],
+  ['Marseille',43.2965,5.3698],['Nice',43.7102,7.2620],
+  ['Geneva',46.2044,6.1432],['Zurich',47.3769,8.5417],
+  ['Basel',47.5596,7.5886],['Munich',48.1351,11.5820],
+  ['Hamburg',53.5511,9.9937],['Cologne',50.9375,6.9603],
+  ['Dresden',51.0504,13.7373],['Salzburg',47.8095,13.0550],
+  ['Innsbruck',47.2692,11.4041],['Prague',50.0755,14.4378],
+  ['Budapest',47.4979,19.0402],['Bratislava',48.1486,17.1077],
+  ['Florence',43.7696,11.2558],['Venice',45.4408,12.3155],
+  ['Naples',40.8518,14.2681],['Palermo',38.1157,13.3615],
+  ['Athens',37.9838,23.7275],['Thessaloniki',40.6401,22.9444],
+  ['Dubrovnik',42.6507,18.0944],['Tallinn',59.4370,24.7536],
+  ['Riga',56.9496,24.1052],['Vilnius',54.6872,25.2797],
+  ['Oslo',59.9139,10.7522],['Stockholm',59.3293,18.0686],
+  ['Copenhagen',55.6761,12.5683],['Helsinki',60.1699,24.9384],
+  ['Reykjavik',64.1466,-21.9426],['Brussels',50.8503,4.3517],
+  ['Antwerp',51.2194,4.4025],['Luxembourg City',49.6116,6.1319],
+  ['Bern',46.9480,7.4474],['Milan',45.4642,9.1900],
+  ['Verona',45.4384,10.9916],['Siena',43.3188,11.3308],
+  ['Zagreb',45.8150,15.9819],['Belgrade',44.7866,20.4489],
+  ['Sofia',42.6977,23.3219],['Bucharest',44.4268,26.1025],
+  ['Warsaw',52.2297,21.0122],['Wrocław',51.1079,17.0385]
  ],
  worldMedium:[
   ['Mexico City',19.4326,-99.1332],['Guadalajara',20.6597,-103.3496],
@@ -135,7 +182,32 @@ const placePools={
   ['Johannesburg',-26.2041,28.0473],['Cape Town',-33.9249,18.4241],
   ['Casablanca',33.5731,-7.5898],['Tunis',36.8065,10.1815],
   ['Cairo',30.0444,31.2357],['Dubai',25.2048,55.2708],
-  ['Amman',31.9539,35.9106],['Muscat',23.5880,58.3829]
+  ['Amman',31.9539,35.9106],['Muscat',23.5880,58.3829],
+  ['Bogotá',4.7110,-74.0721],['Medellín',6.2476,-75.5658],
+  ['Cartagena',10.3910,-75.4794],['Santiago',-33.4489,-70.6693],
+  ['Valparaíso',-33.0472,-71.6127],['Mendoza',-32.8895,-68.8458],
+  ['Marrakech',31.6295,-7.9811],['Fez',34.0181,-5.0078],
+  ['Algiers',36.7538,3.0588],['Alexandria',31.2001,29.9187],
+  ['Beirut',33.8938,35.5018],['Jerusalem',31.7683,35.2137],
+  ['Doha',25.2854,51.5310],['Riyadh',24.7136,46.6753],
+  ['Istanbul',41.0082,28.9784],['Ankara',39.9334,32.8597],
+  ['Tehran',35.6892,51.3890],['Mumbai',19.0760,72.8777],
+  ['New Delhi',28.6139,77.2090],['Bengaluru',12.9716,77.5946],
+  ['Bangkok',13.7563,100.5018],['Singapore',1.3521,103.8198],
+  ['Kuala Lumpur',3.1390,101.6869],['Jakarta',-6.2088,106.8456],
+  ['Manila',14.5995,120.9842],['Ho Chi Minh City',10.8231,106.6297],
+  ['Seoul',37.5665,126.9780],['Tokyo',35.6762,139.6503],
+  ['Sydney',-33.8688,151.2093],['Auckland',-36.8485,174.7633],
+  ['Toronto',43.6532,-79.3832],['Montreal',45.5017,-73.5673],
+  ['Vancouver',49.2827,-123.1207],['Chicago',41.8781,-87.6298],
+  ['New Orleans',29.9511,-90.0715],['San Francisco',37.7749,-122.4194],
+  ['Oaxaca',17.0732,-96.7266],['Arequipa',-16.4090,-71.5375],
+  ['Caracas',10.4806,-66.9036],['Belo Horizonte',-19.9167,-43.9345],
+  ['Durban',-29.8587,31.0218],['Lagos',6.5244,3.3792],
+  ['Luxor',25.6872,32.6396],['Jeddah',21.4858,39.1925],
+  ['Hanoi',21.0285,105.8542],['Taipei',25.0330,121.5654],
+  ['Osaka',34.6937,135.5023],['Melbourne',-37.8136,144.9631],
+  ['Wellington',-41.2865,174.7762]
  ],
  extreme:[
   ['Kolkata',22.5726,88.3639],['Addis Ababa',8.9806,38.7578],
@@ -152,29 +224,61 @@ const placePools={
   ['Chittagong',22.3569,91.7832],['Kigali',-1.9441,30.0619],
   ['Mombasa',-4.0435,39.6682],['Maputo',-25.9692,32.5732],
   ['Nouakchott',18.0735,-15.9582],['Bamako',12.6392,-8.0029],
-  ['Gaborone',-24.6282,25.9231],['Honiara',-9.4456,159.9729]
+  ['Gaborone',-24.6282,25.9231],['Honiara',-9.4456,159.9729],
+  ['Asmara',15.3229,38.9251],['Djibouti',11.5721,43.1456],
+  ['Lilongwe',-13.9626,33.7741],['Harare',-17.8252,31.0335],
+  ['Bulawayo',-20.1325,28.6265],['Luanda',-8.8390,13.2894],
+  ['Libreville',0.4162,9.4673],['Yaoundé',3.8480,11.5021],
+  ['Ouagadougou',12.3714,-1.5197],['Niamey',13.5116,2.1254],
+  ["N'Djamena",12.1348,15.0557],['Baku',40.4093,49.8671],
+  ['Ashgabat',37.9601,58.3261],['Tashkent',41.2995,69.2401],
+  ['Almaty',43.2220,76.8512],['Astana',51.1694,71.4491],
+  ['Irkutsk',52.2870,104.3050],['Yakutsk',62.0355,129.6755],
+  ['Vladivostok',43.1155,131.8855],['Harbin',45.8038,126.5350],
+  ['Kashgar',39.4704,75.9897],['Lhasa',29.6500,91.1000],
+  ['Luang Prabang',19.8833,102.1347],['Vientiane',17.9757,102.6331],
+  ['Phnom Penh',11.5564,104.9282],['Yogyakarta',-7.7956,110.3695],
+  ['Makassar',-5.1477,119.4327],['Kuching',1.5533,110.3592],
+  ['Port Moresby',-9.4438,147.1803],['Suva',-18.1248,178.4501],
+  ['Bujumbura',-3.3614,29.3599],['Juba',4.8594,31.5713],
+  ['Bangui',4.3947,18.5582],['Brazzaville',-4.2634,15.2429],
+  ['Kinshasa',-4.4419,15.2663],['Conakry',9.6412,-13.5784],
+  ['Freetown',8.4657,-13.2317],['Monrovia',6.3156,-10.8074],
+  ['Banjul',13.4549,-16.5790],['Praia',14.9331,-23.5133],
+  ['Paramaribo',5.8520,-55.2038],['Georgetown',6.8013,-58.1551],
+  ['Asunción',-25.2637,-57.5759],['Punta Arenas',-53.1638,-70.9171],
+  ['Ushuaia',-54.8019,-68.3030],['Nuuk',64.1814,-51.6941],
+  ['Tórshavn',62.0079,-6.7910],['Dili',-8.5569,125.5603]
  ]
 };
-const scheduleDays=30;
-function currentDayIndex(){
- const today=new Date(),todayStamp=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000;
- const startStamp=Date.UTC(2026,11,30)/86400000;
- return ((Math.floor(todayStamp-startStamp)%scheduleDays)+scheduleDays)%scheduleDays;
+function dailySeed(){
+ const today=new Date();
+ return today.getFullYear()*10000+(today.getMonth()+1)*100+today.getDate();
 }
-function pickDayPair(pool,day,offset,band,zoom){
- return [pool[day],pool[(day+offset)%pool.length]].map(([place,lat,lng])=>({place,band,at:[lat,lng],zoom}));
+function createRng(seed){
+ let state=seed>>>0;
+ return ()=>{
+  state=(state+0x6d2b79f5)|0;
+  let t=Math.imul(state^(state>>>15),1|state);
+  t=(t+Math.imul(t^(t>>>7),61|t))^t;
+  return ((t^(t>>>14))>>>0)/4294967296;
+ };
 }
-function pickDayOne(pool,day,band,zoom){
- const [place,lat,lng]=pool[day];
- return {place,band,at:[lat,lng],zoom};
+function pickRandom(pool,count,rng,band,zoom){
+ const copy=pool.slice();
+ for(let i=copy.length-1;i>0;i--){
+  const j=Math.floor(rng()*(i+1));
+  [copy[i],copy[j]]=[copy[j],copy[i]];
+ }
+ return copy.slice(0,count).map(([place,lat,lng])=>({place,band,at:[lat,lng],zoom}));
 }
 function buildQuestions(){
- const day=currentDayIndex();
+ const rng=createRng(dailySeed());
  return [
-   ...pickDayPair(placePools.british,day,7,'BRITAIN & IRELAND · EASY',5),
-   pickDayOne(placePools.european,day,'EUROPE · MEDIUM',4),
-   ...pickDayPair(placePools.worldMedium,day,11,'WORLD · HARD',3),
-   pickDayOne(placePools.extreme,day,'WORLD · VERY HARD',2)
+   ...pickRandom(placePools.british,2,rng,'BRITAIN & IRELAND · EASY',5),
+   ...pickRandom(placePools.european,1,rng,'EUROPE · MEDIUM',4),
+   ...pickRandom(placePools.worldMedium,2,rng,'WORLD · HARD',3),
+   ...pickRandom(placePools.extreme,1,rng,'WORLD · VERY HARD',2)
  ];
 }
 let questions=buildQuestions();
@@ -192,14 +296,13 @@ function initMap(){
  constrainMapToOneWorld();
  map.on('resize',event=>constrainMapToOneWorld(event.newSize.x));
  map.attributionControl.setPrefix('');
- map.attributionControl.addAttribution('<a href="https://www.naturalearthdata.com/">Made with Natural Earth</a>');
- drawGraticule();
- const countries=window.NATURAL_EARTH_COUNTRIES;
- if(!countries?.features)throw new Error('Natural Earth country data is unavailable.');
- L.geoJSON(countries,{
-   style:{color:'#afbdad',weight:0.7,fillColor:'#dbe4d4',fillOpacity:1},
-   interactive:false
+ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}',{
+   attribution:'Tiles &copy; Esri',
+   maxNativeZoom:13,
+   maxZoom:12,
+   noWrap:true
  }).addTo(map);
+ drawGraticule();
  answerLayers=L.layerGroup().addTo(map);
  map.on('click',event=>{if(!locked)setGuess(event.latlng)});
  $('zoomIn').addEventListener('click',()=>map.zoomIn());
@@ -267,7 +370,7 @@ function mapInit(){
    $('questionKicker').textContent='MAP UNAVAILABLE';
    $('question').textContent='The map could not be loaded.';
    $('questionHint').textContent='Reload the page to try again.';
-   $('footerTip').textContent='Check that the local map files loaded correctly.';
+   $('footerTip').textContent='Check your connection and reload the page.';
    $('actionButton').disabled=true;
  }
 }
