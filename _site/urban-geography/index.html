@@ -68,7 +68,7 @@
         <button class="text-button" id="shareButton">SHARE RESULTS ↗</button>
       </section>
     </main>
-    <footer class="site-footer"><span>ELSEWHERE, EVERY DAY</span><span>MADE FOR THE CURIOUS <span class="footer-star">✳</span></span></footer>
+    <footer class="site-footer"><span>GEOGRAPHY EVERY DAY</span><span>MADE FOR THE CURIOUS <span class="footer-star">✳</span></span></footer>
   </div>
 
   <dialog id="helpDialog">
@@ -180,7 +180,7 @@ const regionMapViews={
  british:{center:[52.3,-3.8],zoom:5},
  european:{center:[50,15],zoom:4}
 };
-let round=0,score=0,bestStreak=0,streak=0,guess=null,locked=false,map,guessMarker,answerLayers;
+let round=0,score=0,roundScores=[],bestStreak=0,streak=0,guess=null,locked=false,map,guessMarker,answerLayers;
 const scoreLabel=()=>$('score').textContent=String(score).padStart(3,'0');
 
 function initMap(){
@@ -238,9 +238,9 @@ function distanceKm(from,to){
  return 6371.0088*2*Math.atan2(Math.sqrt(haversine),Math.sqrt(1-haversine));
 }
 function submit(){
- if(round>=questions.length){round=0;score=0;streak=0;scoreLabel();loadRound();return}
+ if(round>=questions.length){round=0;score=0;roundScores=[];streak=0;scoreLabel();loadRound();return}
  if(locked){round++;loadRound();return}if(!guess)return;
- locked=true;const q=questions[round],answer=L.latLng(q.at),scoringGuess=L.latLng(guess.lat,wrapLongitude(guess.lng)),km=distanceKm(scoringGuess,answer),earned=Math.max(0,Math.round(1000*Math.exp(-km/1200)));score+=earned;streak=km<100?streak+1:0;bestStreak=Math.max(bestStreak,streak);scoreLabel();$('streakValue').textContent=bestStreak;
+ locked=true;const q=questions[round],answer=L.latLng(q.at),scoringGuess=L.latLng(guess.lat,wrapLongitude(guess.lng)),km=distanceKm(scoringGuess,answer),earned=Math.max(0,Math.round(1000*Math.exp(-km/1200)));score+=earned;roundScores.push(earned);streak=km<100?streak+1:0;bestStreak=Math.max(bestStreak,streak);scoreLabel();$('streakValue').textContent=bestStreak;
  answerLayers.addLayer(L.polyline([scoringGuess,answer],{color:'#e66d43',weight:2,dashArray:'4 5',opacity:.85}));
  answerLayers.addLayer(L.circleMarker(answer,{radius:8,color:'#fffefa',weight:3,fillColor:'#183d34',fillOpacity:1}));
  const distanceText=km<1?'under 1 km':`${Math.round(km).toLocaleString()} km`;
@@ -256,7 +256,7 @@ function mapInit(){
  $('helpButton').addEventListener('click',()=>$('helpDialog').showModal());
  $('closeDialog').addEventListener('click',()=>$('helpDialog').close());
  $('gotIt').addEventListener('click',()=>$('helpDialog').close());
- $('shareButton').addEventListener('click',async()=>{const message=`I scored ${score.toLocaleString()} on Elsewhere’s daily geography challenge. Can you beat me?`;try{await navigator.clipboard.writeText(message);$('shareButton').textContent='COPIED TO CLIPBOARD ✓';setTimeout(()=>$('shareButton').textContent='SHARE RESULTS ↗',1800)}catch{$('shareButton').textContent=message}});
+ $('shareButton').addEventListener('click',async()=>{const dateText=$('dateLabel').textContent;const lines=[`I scored ${score.toLocaleString()} / ${(questions.length*1000).toLocaleString()} on Ed’s Urban Geography Quiz (${dateText}).`];if(roundScores.length)lines.push(roundScores.map((pts,i)=>`R${i+1}: ${pts.toLocaleString()}`).join(' · '));lines.push('Can you beat me?');const message=lines.join('\n');try{await navigator.clipboard.writeText(message);$('shareButton').textContent='COPIED TO CLIPBOARD ✓';setTimeout(()=>$('shareButton').textContent='SHARE RESULTS ↗',1800)}catch{$('shareButton').textContent=message}});
  const now=new Date();$('dateLabel').textContent=now.toLocaleDateString('en-GB',{day:'2-digit',month:'short'}).toUpperCase();
  try{initMap();loadRound()}catch(error){
    console.error('Map failed to initialize:',error);
