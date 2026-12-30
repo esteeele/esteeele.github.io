@@ -41,6 +41,12 @@ header_pages:
 minima:
   skin: solarized-light
 
+# minima 2.5.2 still uses deprecated @import and global color functions
+sass:
+  quiet_deps: true
+  silence_deprecations:
+    - import
+
 # Exclude from processing.
 # The following items will not be processed, by default.
 # Any item listed under the `exclude:` key here will be automatically added to
