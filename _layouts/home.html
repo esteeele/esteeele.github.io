@@ -1,0 +1,108 @@
+---
+layout: default
+---
+
+<style>
+  .home-columns {
+    display: flex;
+    gap: 48px;
+    align-items: flex-start;
+  }
+
+  .home-posts {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .home-projects {
+    flex: 0 0 220px;
+  }
+
+  .project-list {
+    margin-left: 0;
+    list-style: none;
+  }
+
+  .project-list > li {
+    margin-bottom: 14px;
+  }
+
+  .project-link {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .project-description {
+    margin: 4px 0 0;
+    font-size: 14px;
+    line-height: 1.45;
+    opacity: 0.78;
+  }
+
+  @media screen and (max-width: 600px) {
+    .home-columns {
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .home-projects {
+      flex: none;
+      width: 100%;
+    }
+  }
+</style>
+
+<div class="home">
+  {%- if page.title -%}
+    <h1 class="page-heading">{{ page.title }}</h1>
+  {%- endif -%}
+
+  {{ content }}
+
+  <div class="home-columns">
+    <div class="home-posts">
+      {%- if site.posts.size > 0 -%}
+        <h2 class="post-list-heading">{{ page.list_title | default: "Posts" }}</h2>
+        <ul class="post-list">
+          {%- for post in site.posts -%}
+          <li>
+            {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
+            <span class="post-meta">{{ post.date | date: date_format }}</span>
+            <h3>
+              <a class="post-link" href="{{ post.url | relative_url }}">
+                {{ post.title | escape }}
+              </a>
+            </h3>
+            {%- if site.show_excerpts -%}
+              {{ post.excerpt }}
+            {%- endif -%}
+          </li>
+          {%- endfor -%}
+        </ul>
+
+        <p class="rss-subscribe">subscribe <a href="{{ "/feed.xml" | relative_url }}">via RSS</a></p>
+      {%- endif -%}
+    </div>
+
+    {%- if site.project_pages.size > 0 -%}
+    <aside class="home-projects">
+      <h2 class="post-list-heading">Web Projects</h2>
+      <ul class="project-list">
+        {%- for path in site.project_pages -%}
+          {%- assign project = site.pages | where: "path", path | first -%}
+          {%- if project.title -%}
+          <li>
+            <a class="project-link" href="{{ project.url | relative_url }}">
+              {{ project.title | escape }}
+            </a>
+            {%- if project.description -%}
+              <p class="project-description">{{ project.description | escape }}</p>
+            {%- endif -%}
+          </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </aside>
+    {%- endif -%}
+  </div>
+</div>

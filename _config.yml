@@ -34,6 +34,8 @@ plugins:
 
 header_pages:
   - about.markdown
+
+project_pages:
   - mars.html
   - ego-free-journal.html
   - urban-geography-quiz.html
