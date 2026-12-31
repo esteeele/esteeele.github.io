@@ -4,6 +4,7 @@ permalink: /urban-geography/
 ---
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,31 +12,698 @@ permalink: /urban-geography/
   <title>Ed's Urban Geography Quiz</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet">
   <style>
-:root{--ink:#183d34;--muted:#708078;--paper:#f4f1e9;--card:#fffefa;--line:#e8e5dc;--orange:#e66d43;--lime:#d9e8a9;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',sans-serif;--mono:'DM Mono',monospace}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);min-height:100vh}.shell{max-width:1120px;margin:auto;padding:0 42px}.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #deddd4}.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:19px;font-weight:700;letter-spacing:-.8px}.brand-mark{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--lime);font:700 19px var(--serif);font-style:italic}.brand-dot{color:var(--orange)}.edition,.round-label,.difficulty,.scorebox span,.question-kicker,.map-caption,.action-button,.text-button,.site-footer,.streak div span{font:500 10px var(--mono);letter-spacing:1.1px}.edition{color:#728078;display:flex;align-items:center;gap:9px}.edition-date{margin-left:7px;color:#a2aaa3}.live-dot{width:7px;height:7px;border-radius:50%;background:#87a360}.icon-button{border:1px solid #d7d9cf;background:transparent;color:var(--ink);width:32px;height:32px;border-radius:50%;font-size:15px;cursor:pointer}.intro{padding:44px 0 32px;max-width:580px}.eyebrow{font:500 10px var(--mono);letter-spacing:1.6px;color:#859187;text-transform:uppercase;margin-bottom:13px}.intro h1{font:600 clamp(42px,6vw,65px)/.98 var(--serif);letter-spacing:-1.8px;margin:0;color:var(--ink)}.intro h1 em{color:var(--orange);font-weight:600}.intro p{color:#768078;max-width:420px;font-size:14px;line-height:1.65;margin:15px 0 0}.game-card{background:var(--card);border:1px solid #ece9df;box-shadow:0 10px 35px #344b3c0a;border-radius:5px;padding:22px 25px 18px}.game-head{display:flex;align-items:center;justify-content:space-between}.round-meta{display:flex;align-items:center;gap:16px}.round-label{color:#88958d}.round-label b{color:var(--ink);font-weight:500}.difficulty{color:var(--orange);font-size:9px}.scorebox{text-align:right;display:flex;flex-direction:column;gap:3px}.scorebox span{color:#9ba49d;font-size:9px}.scorebox strong{font:600 22px var(--mono);letter-spacing:-1px}.progress{height:3px;background:#edf0e9;margin:14px 0 20px;overflow:hidden}.progress span{display:block;height:100%;width:16.666%;background:var(--orange);transition:width .4s}.question-area{display:flex;align-items:end;justify-content:space-between;padding-bottom:14px}.question-kicker{color:#9ba39b;font-size:9px;margin-bottom:6px}.question-copy h2{font:600 25px/1.15 var(--serif);letter-spacing:-.35px;margin:0}.question-copy p{font-size:12px;color:#89928a;margin:5px 0 0}.map-legend{display:flex;align-items:center;gap:7px;font:500 9px var(--mono);letter-spacing:.7px;color:#9aa39b;margin-bottom:5px}.legend-ring{width:12px;height:12px;border:2px solid var(--orange);border-radius:50%;margin-left:4px}.legend-pin{width:9px;height:9px;background:var(--ink);border:2px solid white;box-shadow:0 0 0 1px var(--ink);border-radius:50%;margin-left:8px}.map-wrap{height:clamp(270px,39vw,405px);position:relative;background:#e7efea;overflow:hidden}.map-caption{position:absolute;bottom:12px;left:15px;right:15px;display:flex;justify-content:space-between;font-size:8px;color:#819189;pointer-events:none}.game-footer{display:flex;justify-content:space-between;align-items:center;padding-top:15px}.footer-note{display:flex;align-items:center;gap:8px;color:#89938b;font-size:11px}.tiny-cross{font-size:14px;color:#b1c280}.action-button{border:0;background:var(--ink);color:#fffefa;padding:13px 17px;cursor:pointer;letter-spacing:1px;display:flex;gap:21px;align-items:center;transition:background .2s,transform .2s}.action-button:hover:not(:disabled){background:#28594b;transform:translateY(-1px)}.action-button:disabled{opacity:.38;cursor:not-allowed}.action-button span{color:var(--lime);font-size:14px}.below-row{height:78px;display:flex;align-items:center;justify-content:space-between}.streak{display:flex;align-items:center;gap:10px}.streak-icon{color:var(--orange);font-size:20px}.streak div{display:flex;flex-direction:column;gap:1px}.streak div b{font:500 13px var(--mono)}.streak div span{font-size:8px;color:#9ba39c}.tagline{font:600 13px var(--serif);color:#738078}.tagline span{color:var(--orange);font-style:italic}.text-button{padding:8px 0;color:#738078;border:0;background:none;cursor:pointer;font-size:9px}.site-footer{border-top:1px solid #deddd4;height:55px;display:flex;align-items:center;justify-content:space-between;color:#9ba39c;font-size:8px}.footer-star{color:var(--orange);padding-left:4px}.map-toast{position:absolute;top:14px;left:50%;transform:translate(-50%,-6px);background:#fffefa;color:var(--ink);font:500 10px var(--mono);padding:8px 11px;box-shadow:0 3px 12px #122a1c16;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap}.map-toast.show{opacity:1;transform:translate(-50%,0)}dialog{width:min(420px,calc(100% - 32px));border:1px solid var(--line);padding:35px;background:var(--card);color:var(--ink);box-shadow:0 20px 60px #1d352a25}dialog::backdrop{background:#183d3477;backdrop-filter:blur(3px)}dialog h2{font:600 32px/1.05 var(--serif);margin:0 0 15px}dialog p{font-size:13px;line-height:1.6;color:#768078}.close-dialog{position:absolute;right:14px;top:10px;border:0;background:none;font-size:26px;color:#7d8a80;cursor:pointer}.dialog-action{margin-top:20px}.map-pin{filter:url(#shadow)}@media(max-width:650px){.shell{padding:0 16px}.topbar{height:62px}.brand{font-size:12px;gap:7px}.brand-mark{width:24px;height:24px;font-size:17px}.edition{font-size:8px;gap:6px}.edition-date{display:none}.intro{padding:31px 0 24px}.intro h1{font-size:48px}.intro p{font-size:13px}.game-card{padding:17px 14px 14px}.question-copy h2{font-size:22px}.map-legend{font-size:7px;gap:5px}.map-wrap{height:320px}.game-footer{gap:10px}.footer-note{font-size:10px}.action-button{padding:12px 11px;gap:10px;font-size:9px}.below-row{height:69px}.tagline{display:none}.site-footer{font-size:7px}}@media(max-width:380px){.map-wrap{height:270px}.difficulty{font-size:8px}.round-meta{gap:9px}}
-#leafletMap{width:100%;height:100%;background:#e7efea}.map-controls{position:absolute;z-index:1000;right:12px;top:12px;display:flex;flex-direction:column;gap:5px}.map-controls button{width:31px;height:31px;border:1px solid #d0d9d1;background:#fffefaeb;color:var(--ink);font:500 18px var(--sans);cursor:pointer;box-shadow:0 2px 6px #24483f12}.map-controls button:last-child{font-size:14px}.map-controls button:hover{background:#fff}.map-caption{right:auto;z-index:1000;pointer-events:none}.map-caption span:last-child{display:none}.leaflet-container{font-family:var(--sans)}.leaflet-control-attribution{font:10px var(--sans)!important}
-.map-toast{z-index:1200}.score-popup{position:absolute;z-index:1200;top:14px;left:14px;max-width:min(280px,calc(100% - 78px));padding:13px 16px;background:#fffefa;color:var(--ink);border:1px solid #e8e5dc;box-shadow:0 6px 22px #122a1c20}.score-popup[hidden]{display:none}.score-popup-label{font:500 9px var(--mono);letter-spacing:1px;color:#839087}.score-popup strong{display:block;margin-top:4px;font:600 25px var(--mono);letter-spacing:-1px;color:var(--ink)}.score-popup p{margin:4px 0 0;color:#768078;font-size:12px}.score-popup-total{display:block;margin-top:9px;padding-top:8px;border-top:1px solid var(--line);font:500 9px var(--mono);letter-spacing:.5px;color:var(--muted)}
+    :root {
+      --ink: #183d34;
+      --muted: #708078;
+      --paper: #f4f1e9;
+      --card: #fffefa;
+      --line: #e8e5dc;
+      --orange: #e66d43;
+      --lime: #d9e8a9;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+      --mono: 'DM Mono', monospace
+    }
 
-</style>
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      min-height: 100vh
+    }
+
+    .shell {
+      max-width: 1120px;
+      margin: auto;
+      padding: 0 42px
+    }
+
+    .topbar {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #deddd4
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -.8px
+    }
+
+    .brand-mark {
+      width: 27px;
+      height: 27px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--ink);
+      color: var(--lime);
+      font: 700 19px var(--serif);
+      font-style: italic
+    }
+
+    .brand-dot {
+      color: var(--orange)
+    }
+
+    .edition,
+    .round-label,
+    .difficulty,
+    .scorebox span,
+    .question-kicker,
+    .map-caption,
+    .action-button,
+    .text-button,
+    .site-footer,
+    .streak div span {
+      font: 500 10px var(--mono);
+      letter-spacing: 1.1px
+    }
+
+    .edition {
+      color: #728078;
+      display: flex;
+      align-items: center;
+      gap: 9px
+    }
+
+    .edition-date {
+      margin-left: 7px;
+      color: #a2aaa3
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #87a360
+    }
+
+    .icon-button {
+      border: 1px solid #d7d9cf;
+      background: transparent;
+      color: var(--ink);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 15px;
+      cursor: pointer
+    }
+
+    .intro {
+      padding: 44px 0 32px;
+      max-width: 580px
+    }
+
+    .eyebrow {
+      font: 500 10px var(--mono);
+      letter-spacing: 1.6px;
+      color: #859187;
+      text-transform: uppercase;
+      margin-bottom: 13px
+    }
+
+    .intro h1 {
+      font: 600 clamp(42px, 6vw, 65px)/.98 var(--serif);
+      letter-spacing: -1.8px;
+      margin: 0;
+      color: var(--ink)
+    }
+
+    .intro h1 em {
+      color: var(--orange);
+      font-weight: 600
+    }
+
+    .intro p {
+      color: #768078;
+      max-width: 420px;
+      font-size: 14px;
+      line-height: 1.65;
+      margin: 15px 0 0
+    }
+
+    .game-card {
+      background: var(--card);
+      border: 1px solid #ece9df;
+      box-shadow: 0 10px 35px #344b3c0a;
+      border-radius: 5px;
+      padding: 22px 25px 18px
+    }
+
+    .game-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .round-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px
+    }
+
+    .round-label {
+      color: #88958d
+    }
+
+    .round-label b {
+      color: var(--ink);
+      font-weight: 500
+    }
+
+    .difficulty {
+      color: var(--orange);
+      font-size: 9px
+    }
+
+    .scorebox {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 3px
+    }
+
+    .scorebox span {
+      color: #9ba49d;
+      font-size: 9px
+    }
+
+    .scorebox strong {
+      font: 600 22px var(--mono);
+      letter-spacing: -1px
+    }
+
+    .progress {
+      height: 3px;
+      background: #edf0e9;
+      margin: 14px 0 20px;
+      overflow: hidden
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 16.666%;
+      background: var(--orange);
+      transition: width .4s
+    }
+
+    .question-area {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      padding-bottom: 14px
+    }
+
+    .question-kicker {
+      color: #9ba39b;
+      font-size: 9px;
+      margin-bottom: 6px
+    }
+
+    .question-copy h2 {
+      font: 600 25px/1.15 var(--serif);
+      letter-spacing: -.35px;
+      margin: 0
+    }
+
+    .question-copy p {
+      font-size: 12px;
+      color: #89928a;
+      margin: 5px 0 0
+    }
+
+    .map-legend {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font: 500 9px var(--mono);
+      letter-spacing: .7px;
+      color: #9aa39b;
+      margin-bottom: 5px
+    }
+
+    .legend-ring {
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--orange);
+      border-radius: 50%;
+      margin-left: 4px
+    }
+
+    .legend-pin {
+      width: 9px;
+      height: 9px;
+      background: var(--ink);
+      border: 2px solid white;
+      box-shadow: 0 0 0 1px var(--ink);
+      border-radius: 50%;
+      margin-left: 8px
+    }
+
+    .map-wrap {
+      height: clamp(270px, 39vw, 405px);
+      position: relative;
+      background: #e7efea;
+      overflow: hidden
+    }
+
+    .map-caption {
+      position: absolute;
+      bottom: 12px;
+      left: 15px;
+      right: 15px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 8px;
+      color: #819189;
+      pointer-events: none
+    }
+
+    .game-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 15px
+    }
+
+    .footer-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #89938b;
+      font-size: 11px
+    }
+
+    .tiny-cross {
+      font-size: 14px;
+      color: #b1c280
+    }
+
+    .action-button {
+      border: 0;
+      background: var(--ink);
+      color: #fffefa;
+      padding: 13px 17px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      display: flex;
+      gap: 21px;
+      align-items: center;
+      transition: background .2s, transform .2s
+    }
+
+    .action-button:hover:not(:disabled) {
+      background: #28594b;
+      transform: translateY(-1px)
+    }
+
+    .action-button:disabled {
+      opacity: .38;
+      cursor: not-allowed
+    }
+
+    .action-button span {
+      color: var(--lime);
+      font-size: 14px
+    }
+
+    .below-row {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .streak {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .streak-icon {
+      color: var(--orange);
+      font-size: 20px
+    }
+
+    .streak div {
+      display: flex;
+      flex-direction: column;
+      gap: 1px
+    }
+
+    .streak div b {
+      font: 500 13px var(--mono)
+    }
+
+    .streak div span {
+      font-size: 8px;
+      color: #9ba39c
+    }
+
+    .tagline {
+      font: 600 13px var(--serif);
+      color: #738078
+    }
+
+    .tagline span {
+      color: var(--orange);
+      font-style: italic
+    }
+
+    .text-button {
+      padding: 8px 0;
+      color: #738078;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      font-size: 9px
+    }
+
+    .site-footer {
+      border-top: 1px solid #deddd4;
+      height: 55px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #9ba39c;
+      font-size: 8px
+    }
+
+    .footer-star {
+      color: var(--orange);
+      padding-left: 4px
+    }
+
+    .map-toast {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translate(-50%, -6px);
+      background: #fffefa;
+      color: var(--ink);
+      font: 500 10px var(--mono);
+      padding: 8px 11px;
+      box-shadow: 0 3px 12px #122a1c16;
+      opacity: 0;
+      transition: .2s;
+      pointer-events: none;
+      white-space: nowrap
+    }
+
+    .map-toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0)
+    }
+
+    dialog {
+      width: min(420px, calc(100% - 32px));
+      border: 1px solid var(--line);
+      padding: 35px;
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 20px 60px #1d352a25
+    }
+
+    dialog::backdrop {
+      background: #183d3477;
+      backdrop-filter: blur(3px)
+    }
+
+    dialog h2 {
+      font: 600 32px/1.05 var(--serif);
+      margin: 0 0 15px
+    }
+
+    dialog p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #768078
+    }
+
+    .close-dialog {
+      position: absolute;
+      right: 14px;
+      top: 10px;
+      border: 0;
+      background: none;
+      font-size: 26px;
+      color: #7d8a80;
+      cursor: pointer
+    }
+
+    .dialog-action {
+      margin-top: 20px
+    }
+
+    .map-pin {
+      filter: url(#shadow)
+    }
+
+    @media(max-width:650px) {
+      .shell {
+        padding: 0 16px
+      }
+
+      .topbar {
+        height: 62px
+      }
+
+      .brand {
+        font-size: 12px;
+        gap: 7px
+      }
+
+      .brand-mark {
+        width: 24px;
+        height: 24px;
+        font-size: 17px
+      }
+
+      .edition {
+        font-size: 8px;
+        gap: 6px
+      }
+
+      .edition-date {
+        display: none
+      }
+
+      .intro {
+        padding: 31px 0 24px
+      }
+
+      .intro h1 {
+        font-size: 48px
+      }
+
+      .intro p {
+        font-size: 13px
+      }
+
+      .game-card {
+        padding: 17px 14px 14px
+      }
+
+      .question-copy h2 {
+        font-size: 22px
+      }
+
+      .map-legend {
+        font-size: 7px;
+        gap: 5px
+      }
+
+      .map-wrap {
+        height: 320px
+      }
+
+      .game-footer {
+        gap: 10px
+      }
+
+      .footer-note {
+        font-size: 10px
+      }
+
+      .action-button {
+        padding: 12px 11px;
+        gap: 10px;
+        font-size: 9px
+      }
+
+      .below-row {
+        height: 69px
+      }
+
+      .tagline {
+        display: none
+      }
+
+      .site-footer {
+        font-size: 7px
+      }
+    }
+
+    @media(max-width:380px) {
+      .map-wrap {
+        height: 270px
+      }
+
+      .difficulty {
+        font-size: 8px
+      }
+
+      .round-meta {
+        gap: 9px
+      }
+    }
+
+    #leafletMap {
+      width: 100%;
+      height: 100%;
+      background: #e7efea
+    }
+
+    .map-controls {
+      position: absolute;
+      z-index: 1000;
+      right: 12px;
+      top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px
+    }
+
+    .map-controls button {
+      width: 31px;
+      height: 31px;
+      border: 1px solid #d0d9d1;
+      background: #fffefaeb;
+      color: var(--ink);
+      font: 500 18px var(--sans);
+      cursor: pointer;
+      box-shadow: 0 2px 6px #24483f12
+    }
+
+    .map-controls button:last-child {
+      font-size: 14px
+    }
+
+    .map-controls button:hover {
+      background: #fff
+    }
+
+    .map-caption {
+      right: auto;
+      z-index: 1000;
+      pointer-events: none
+    }
+
+    .map-caption span:last-child {
+      display: none
+    }
+
+    .leaflet-container {
+      font-family: var(--sans)
+    }
+
+    .leaflet-control-attribution {
+      font: 10px var(--sans) !important
+    }
+
+    .map-toast {
+      z-index: 1200
+    }
+
+    .score-popup {
+      position: absolute;
+      z-index: 1200;
+      top: 14px;
+      left: 14px;
+      max-width: min(280px, calc(100% - 78px));
+      padding: 13px 16px;
+      background: #fffefa;
+      color: var(--ink);
+      border: 1px solid #e8e5dc;
+      box-shadow: 0 6px 22px #122a1c20
+    }
+
+    .score-popup[hidden] {
+      display: none
+    }
+
+    .score-popup-label {
+      font: 500 9px var(--mono);
+      letter-spacing: 1px;
+      color: #839087
+    }
+
+    .score-popup strong {
+      display: block;
+      margin-top: 4px;
+      font: 600 25px var(--mono);
+      letter-spacing: -1px;
+      color: var(--ink)
+    }
+
+    .score-popup p {
+      margin: 4px 0 0;
+      color: #768078;
+      font-size: 12px
+    }
+
+    .score-popup-total {
+      display: block;
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      font: 500 9px var(--mono);
+      letter-spacing: .5px;
+      color: var(--muted)
+    }
+  </style>
 </head>
+
 <body>
   <div class="shell">
     <header class="topbar">
-      <a class="brand" href="#" aria-label="Ed's Urban Geography Quiz home"><span class="brand-mark">E</span><span>Ed’s Urban Geography Quiz<span class="brand-dot">.</span></span></a>
-      <div class="edition"><span class="live-dot"></span> DAILY EDITION <span class="edition-date" id="dateLabel"></span></div>
+      <a class="brand" href="#" aria-label="Ed's Urban Geography Quiz home"><span class="brand-mark">E</span><span>Ed’s
+          Urban Geography Quiz<span class="brand-dot">.</span></span></a>
+      <div class="edition"><span class="live-dot"></span> DAILY EDITION <span class="edition-date"
+          id="dateLabel"></span></div>
       <button class="icon-button" id="helpButton" aria-label="How to play">?</button>
     </header>
 
     <main>
       <section class="intro">
-        <p>Six places. One map. A daily challenge with a British and European focus, plus harder journeys further afield.</p>
+        <p>Six places. One map. A daily challenge with a British and European focus, plus harder journeys further
+          afield.</p>
       </section>
 
       <section class="game-card" aria-label="Daily geography game">
         <div class="game-head">
-          <div class="round-meta"><span class="round-label">ROUND <b id="roundNumber">01</b> / 06</span><span class="difficulty" id="difficulty">BRITAIN · EASY</span></div>
+          <div class="round-meta"><span class="round-label">ROUND <b id="roundNumber">01</b> / 06</span><span
+              class="difficulty" id="difficulty">BRITAIN · EASY</span></div>
           <div class="scorebox"><span>YOUR SCORE</span><strong id="score">000</strong></div>
         </div>
         <div class="progress" aria-label="Question progress"><span id="progressFill"></span></div>
@@ -46,11 +714,13 @@ permalink: /urban-geography/
             <h2 id="question">Loading today’s places…</h2>
             <p id="questionHint">Tap the map where you think it is.</p>
           </div>
-          <div class="map-legend"><span class="legend-ring"></span> YOUR GUESS <span class="legend-pin"></span> ANSWER</div>
+          <div class="map-legend"><span class="legend-ring"></span> YOUR GUESS <span class="legend-pin"></span> ANSWER
+          </div>
         </div>
 
         <div class="map-wrap" id="mapWrap">
-          <div id="leafletMap" role="application" aria-label="Interactive world map. Drag or zoom to explore, then click to place your guess."></div>
+          <div id="leafletMap" role="application"
+            aria-label="Interactive world map. Drag or zoom to explore, then click to place your guess."></div>
           <div class="map-controls" aria-label="Map controls">
             <button id="zoomIn" aria-label="Zoom in">+</button>
             <button id="zoomOut" aria-label="Zoom out">−</button>
@@ -62,319 +732,327 @@ permalink: /urban-geography/
         </div>
 
         <div class="game-footer">
-          <div class="footer-note"><span class="tiny-cross">✳</span><span id="footerTip">Closer guesses earn more points.</span></div>
+          <div class="footer-note"><span class="tiny-cross">✳</span><span id="footerTip">Closer guesses earn more
+              points.</span></div>
           <button class="action-button" id="actionButton" disabled>PLACE YOUR PIN <span>↗</span></button>
         </div>
       </section>
 
       <section class="below-row">
-        <div class="streak"><span class="streak-icon">✦</span><div><b id="streakValue">0</b><span>BEST STREAK</span></div></div>
+        <div class="streak"><span class="streak-icon">✦</span>
+          <div><b id="streakValue">0</b><span>BEST STREAK</span></div>
+        </div>
         <button class="text-button" id="shareButton">SHARE RESULTS ↗</button>
       </section>
     </main>
-    <footer class="site-footer"><span>GEOGRAPHY EVERY DAY</span><span>MADE FOR THE CURIOUS <span class="footer-star">✳</span></span></footer>
+    <footer class="site-footer"><span>GEOGRAPHY EVERY DAY</span><span>MADE FOR THE CURIOUS <span
+          class="footer-star">✳</span></span></footer>
   </div>
 
   <dialog id="helpDialog">
     <button class="close-dialog" id="closeDialog" aria-label="Close">×</button>
-    <div class="eyebrow">HOW TO PLAY</div><h2>Put your finger<br>on the map.</h2>
-    <p>Each round gives you a place to find. Click the map to drop a pin, then lock in your guess. You’ll earn up to 1,000 points for a pinpoint answer.</p>
+    <div class="eyebrow">HOW TO PLAY</div>
+    <h2>Put your finger<br>on the map.</h2>
+    <p>Each round gives you a place to find. Click the map to drop a pin, then lock in your guess. You’ll earn up to
+      1,000 points for a pinpoint answer.</p>
     <p>The first rounds stay close to home. The last two take you further afield.</p>
     <button class="action-button dialog-action" id="gotIt">GOT IT <span>↗</span></button>
   </dialog>
-  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
-const placePools={
- british:[
-  ['Cheltenham',51.8994,-2.0783],['Fort William',56.8198,-5.1052],
-  ['Shrewsbury',52.7077,-2.7540],['Whitby',54.4867,-0.6130],
-  ['Hexham',54.9710,-2.1010],['St Ives',50.2084,-5.4909],
-  ['Truro',50.2632,-5.0510],['Penzance',50.1186,-5.5371],
-  ['Falmouth',50.1544,-5.0711],['Wells',51.2093,-2.6470],
-  ['Frome',51.2308,-2.3201],['Salisbury',51.0688,-1.7945],
-  ['Winchester',51.0598,-1.3101],['Arundel',50.8542,-0.5539],
-  ['Rye',50.9510,0.7330],['Lewes',50.8730,0.0118],
-  ['Bakewell',53.2134,-1.6748],['Buxton',53.2574,-1.9110],
-  ['Harrogate',53.9921,-1.5418],['Skipton',53.9617,-2.0170],
-  ['Keswick',54.6009,-3.1368],['Oban',56.4154,-5.4710],
-  ['Pitlochry',56.7051,-3.7343],['St Andrews',56.3398,-2.7967],
-  ['Dumfries',55.0709,-3.6051],['Killarney',52.0599,-9.5044],
-  ['Waterford',52.2593,-7.1101],['Sligo',54.2766,-8.4761],
-  ['Brecon',51.9461,-3.3889],['Cirencester',51.7190,-1.9682],
-  ['Inverness',57.4778,-4.2247],['Aberdeen',57.1497,-2.0943],
-  ['Dundee',56.4620,-2.9707],['Perth',56.3950,-3.4308],
-  ['Stirling',56.1165,-3.9369],['Melrose',55.5988,-2.7219],
-  ['Berwick-upon-Tweed',55.7707,-2.0054],['Alnwick',55.4134,-1.7069],
-  ['Durham',54.7753,-1.5849],['Scarborough',54.2797,-0.4044],
-  ['Ripon',54.1380,-1.5240],['York',53.9591,-1.0815],
-  ['Kendal',54.3285,-2.7463],['Lancaster',54.0466,-2.8007],
-  ['Chester',53.1934,-2.8931],['Conwy',53.2800,-3.8295],
-  ['Aberystwyth',52.4153,-4.0829],['Hay-on-Wye',52.0750,-3.1260],
-  ['Ludlow',52.3679,-2.7192],['Stratford-upon-Avon',52.1917,-1.7083],
-  ['Lincoln',53.2307,-0.5406],['Stamford',52.6524,-0.4789],
-  ['Norwich',52.6309,1.2974],['Bury St Edmunds',52.2474,0.7183],
-  ['Canterbury',51.2802,1.0789],['Chichester',50.8376,-0.7749],
-  ['Dorchester',50.7112,-2.4412],['Exeter',50.7184,-3.5339],
-  ['Dartmouth',50.3516,-3.5786],['Westport',53.8000,-9.5167],
-  ['Belfast',54.5973,-5.9301],['Derry',54.9966,-7.3086],
-  ['Portrush',55.2039,-6.6525],['Kilkenny',52.6541,-7.2448],
-  ['Dingle',52.1408,-10.2689],['Kinsale',51.7059,-8.5222],
-  ['St Davids',51.8812,-5.2660],['Tenby',51.6725,-4.7037],
-  ['Llandudno',53.3241,-3.8276],['Caernarfon',53.1394,-4.2738],
-  ['Gloucester',51.8642,-2.2382],['Bath',51.3758,-2.3599],
-  ['Oxford',51.7520,-1.2577],['Cambridge',52.2053,0.1218],
-  ['Ely',52.3994,0.2624],['Beverley',53.8419,-0.4270],
-  ['Carlisle',54.8925,-2.9329],['Kirkwall',58.9810,-2.9597]
- ],
- european:[
-  ['Vienna',48.2082,16.3738],['Amsterdam',52.3676,4.9041],
-  ['Paris',48.8566,2.3522],['Berlin',52.5200,13.4050],
-  ['Madrid',40.4168,-3.7038],['Rome',41.9028,12.4964],
-  ['Maastricht',50.8514,5.6910],['Ghent',51.0543,3.7174],
-  ['Bruges',51.2093,3.2247],['Leuven',50.8798,4.7005],
-  ['Utrecht',52.0907,5.1214],['Rotterdam',51.9244,4.4777],
-  ['Strasbourg',48.5734,7.7521],['Lyon',45.7640,4.8357],
-  ['Turin',45.0703,7.6869],['Bologna',44.4949,11.3426],
-  ['Porto',41.1579,-8.6291],['Granada',37.1773,-3.5986],
-  ['Bilbao',43.2630,-2.9350],['Zaragoza',41.6488,-0.8891],
-  ['Seville',37.3891,-5.9845],['Cork',51.8985,-8.4756],
-  ['Galway',53.2707,-9.0568],['Bergen',60.3913,5.3221],
-  ['Gothenburg',57.7089,11.9746],['Malmö',55.6050,13.0038],
-  ['Ljubljana',46.0569,14.5058],['Split',43.5081,16.4402],
-  ['Kraków',50.0647,19.9450],['Gdańsk',54.3520,18.6466],
-  ['Lisbon',38.7223,-9.1393],['Valencia',39.4699,-0.3763],
-  ['Córdoba',37.8882,-4.7794],['Toledo',39.8628,-4.0273],
-  ['Toulouse',43.6047,1.4442],['Bordeaux',44.8378,-0.5792],
-  ['Marseille',43.2965,5.3698],['Nice',43.7102,7.2620],
-  ['Geneva',46.2044,6.1432],['Zurich',47.3769,8.5417],
-  ['Basel',47.5596,7.5886],['Munich',48.1351,11.5820],
-  ['Hamburg',53.5511,9.9937],['Cologne',50.9375,6.9603],
-  ['Dresden',51.0504,13.7373],['Salzburg',47.8095,13.0550],
-  ['Innsbruck',47.2692,11.4041],['Prague',50.0755,14.4378],
-  ['Budapest',47.4979,19.0402],['Bratislava',48.1486,17.1077],
-  ['Florence',43.7696,11.2558],['Venice',45.4408,12.3155],
-  ['Naples',40.8518,14.2681],['Palermo',38.1157,13.3615],
-  ['Athens',37.9838,23.7275],['Thessaloniki',40.6401,22.9444],
-  ['Dubrovnik',42.6507,18.0944],['Tallinn',59.4370,24.7536],
-  ['Riga',56.9496,24.1052],['Vilnius',54.6872,25.2797],
-  ['Oslo',59.9139,10.7522],['Stockholm',59.3293,18.0686],
-  ['Copenhagen',55.6761,12.5683],['Helsinki',60.1699,24.9384],
-  ['Reykjavik',64.1466,-21.9426],['Brussels',50.8503,4.3517],
-  ['Antwerp',51.2194,4.4025],['Luxembourg City',49.6116,6.1319],
-  ['Bern',46.9480,7.4474],['Milan',45.4642,9.1900],
-  ['Verona',45.4384,10.9916],['Siena',43.3188,11.3308],
-  ['Zagreb',45.8150,15.9819],['Belgrade',44.7866,20.4489],
-  ['Sofia',42.6977,23.3219],['Bucharest',44.4268,26.1025],
-  ['Warsaw',52.2297,21.0122],['Wrocław',51.1079,17.0385]
- ],
- worldMedium:[
-  ['Mexico City',19.4326,-99.1332],['Guadalajara',20.6597,-103.3496],
-  ['Monterrey',25.6866,-100.3161],['Havana',23.1136,-82.3666],
-  ['Panama City',8.9824,-79.5199],['San José',9.9281,-84.0907],
-  ['Quito',-0.1807,-78.4678],['Guayaquil',-2.1709,-79.9224],
-  ['Lima',-12.0464,-77.0428],['Montevideo',-34.9011,-56.1645],
-  ['Buenos Aires',-34.6037,-58.3816],['São Paulo',-23.5505,-46.6333],
-  ['Rio de Janeiro',-22.9068,-43.1729],['Salvador',-12.9777,-38.5016],
-  ['Recife',-8.0476,-34.8770],['Brasília',-15.7939,-47.8828],
-  ['Nairobi',-1.2921,36.8219],['Kampala',0.3476,32.5825],
-  ['Dar es Salaam',-6.7924,39.2083],['Accra',5.6037,-0.1870],
-  ['Abidjan',5.3600,-4.0083],['Dakar',14.7167,-17.4677],
-  ['Johannesburg',-26.2041,28.0473],['Cape Town',-33.9249,18.4241],
-  ['Casablanca',33.5731,-7.5898],['Tunis',36.8065,10.1815],
-  ['Cairo',30.0444,31.2357],['Dubai',25.2048,55.2708],
-  ['Amman',31.9539,35.9106],['Muscat',23.5880,58.3829],
-  ['Bogotá',4.7110,-74.0721],['Medellín',6.2476,-75.5658],
-  ['Cartagena',10.3910,-75.4794],['Santiago',-33.4489,-70.6693],
-  ['Valparaíso',-33.0472,-71.6127],['Mendoza',-32.8895,-68.8458],
-  ['Marrakech',31.6295,-7.9811],['Fez',34.0181,-5.0078],
-  ['Algiers',36.7538,3.0588],['Alexandria',31.2001,29.9187],
-  ['Beirut',33.8938,35.5018],['Jerusalem',31.7683,35.2137],
-  ['Doha',25.2854,51.5310],['Riyadh',24.7136,46.6753],
-  ['Istanbul',41.0082,28.9784],['Ankara',39.9334,32.8597],
-  ['Tehran',35.6892,51.3890],['Mumbai',19.0760,72.8777],
-  ['New Delhi',28.6139,77.2090],['Bengaluru',12.9716,77.5946],
-  ['Bangkok',13.7563,100.5018],['Singapore',1.3521,103.8198],
-  ['Kuala Lumpur',3.1390,101.6869],['Jakarta',-6.2088,106.8456],
-  ['Manila',14.5995,120.9842],['Ho Chi Minh City',10.8231,106.6297],
-  ['Seoul',37.5665,126.9780],['Tokyo',35.6762,139.6503],
-  ['Sydney',-33.8688,151.2093],['Auckland',-36.8485,174.7633],
-  ['Toronto',43.6532,-79.3832],['Montreal',45.5017,-73.5673],
-  ['Vancouver',49.2827,-123.1207],['Chicago',41.8781,-87.6298],
-  ['New Orleans',29.9511,-90.0715],['San Francisco',37.7749,-122.4194],
-  ['Oaxaca',17.0732,-96.7266],['Arequipa',-16.4090,-71.5375],
-  ['Caracas',10.4806,-66.9036],['Belo Horizonte',-19.9167,-43.9345],
-  ['Durban',-29.8587,31.0218],['Lagos',6.5244,3.3792],
-  ['Luxor',25.6872,32.6396],['Jeddah',21.4858,39.1925],
-  ['Hanoi',21.0285,105.8542],['Taipei',25.0330,121.5654],
-  ['Osaka',34.6937,135.5023],['Melbourne',-37.8136,144.9631],
-  ['Wellington',-41.2865,174.7762]
- ],
- extreme:[
-  ['Kolkata',22.5726,88.3639],['Addis Ababa',8.9806,38.7578],
-  ['Alice Springs',-23.6980,133.8807],['Ulaanbaatar',47.9200,106.9170],
-  ['Antananarivo',-18.8792,47.5079],['Lusaka',-15.3875,28.3228],
-  ['Windhoek',-22.5609,17.0658],['La Paz',-16.4897,-68.1193],
-  ['Cuzco',-13.5319,-71.9675],['Sucre',-19.0196,-65.2619],
-  ['Tbilisi',41.7151,44.8271],['Yerevan',40.1792,44.4991],
-  ['Bishkek',42.8746,74.5698],['Dushanbe',38.5598,68.7870],
-  ['Samarkand',39.6542,66.9597],['Mandalay',21.9588,96.0891],
-  ['Chiang Mai',18.7883,98.9853],['Pokhara',28.2096,83.9856],
-  ['Thimphu',27.4728,89.6390],['Surat',21.1702,72.8311],
-  ['Chennai',13.0827,80.2707],['Dhaka',23.8103,90.4125],
-  ['Chittagong',22.3569,91.7832],['Kigali',-1.9441,30.0619],
-  ['Mombasa',-4.0435,39.6682],['Maputo',-25.9692,32.5732],
-  ['Nouakchott',18.0735,-15.9582],['Bamako',12.6392,-8.0029],
-  ['Gaborone',-24.6282,25.9231],['Honiara',-9.4456,159.9729],
-  ['Asmara',15.3229,38.9251],['Djibouti',11.5721,43.1456],
-  ['Lilongwe',-13.9626,33.7741],['Harare',-17.8252,31.0335],
-  ['Bulawayo',-20.1325,28.6265],['Luanda',-8.8390,13.2894],
-  ['Libreville',0.4162,9.4673],['Yaoundé',3.8480,11.5021],
-  ['Ouagadougou',12.3714,-1.5197],['Niamey',13.5116,2.1254],
-  ["N'Djamena",12.1348,15.0557],['Baku',40.4093,49.8671],
-  ['Ashgabat',37.9601,58.3261],['Tashkent',41.2995,69.2401],
-  ['Almaty',43.2220,76.8512],['Astana',51.1694,71.4491],
-  ['Irkutsk',52.2870,104.3050],['Yakutsk',62.0355,129.6755],
-  ['Vladivostok',43.1155,131.8855],['Harbin',45.8038,126.5350],
-  ['Kashgar',39.4704,75.9897],['Lhasa',29.6500,91.1000],
-  ['Luang Prabang',19.8833,102.1347],['Vientiane',17.9757,102.6331],
-  ['Phnom Penh',11.5564,104.9282],['Yogyakarta',-7.7956,110.3695],
-  ['Makassar',-5.1477,119.4327],['Kuching',1.5533,110.3592],
-  ['Port Moresby',-9.4438,147.1803],['Suva',-18.1248,178.4501],
-  ['Bujumbura',-3.3614,29.3599],['Juba',4.8594,31.5713],
-  ['Bangui',4.3947,18.5582],['Brazzaville',-4.2634,15.2429],
-  ['Kinshasa',-4.4419,15.2663],['Conakry',9.6412,-13.5784],
-  ['Freetown',8.4657,-13.2317],['Monrovia',6.3156,-10.8074],
-  ['Banjul',13.4549,-16.5790],['Praia',14.9331,-23.5133],
-  ['Paramaribo',5.8520,-55.2038],['Georgetown',6.8013,-58.1551],
-  ['Asunción',-25.2637,-57.5759],['Punta Arenas',-53.1638,-70.9171],
-  ['Ushuaia',-54.8019,-68.3030],['Nuuk',64.1814,-51.6941],
-  ['Tórshavn',62.0079,-6.7910],['Dili',-8.5569,125.5603]
- ]
-};
-function dailySeed(){
- const today=new Date();
- return today.getFullYear()*10000+(today.getMonth()+1)*100+today.getDate();
-}
-function createRng(seed){
- let state=seed>>>0;
- return ()=>{
-  state=(state+0x6d2b79f5)|0;
-  let t=Math.imul(state^(state>>>15),1|state);
-  t=(t+Math.imul(t^(t>>>7),61|t))^t;
-  return ((t^(t>>>14))>>>0)/4294967296;
- };
-}
-function pickRandom(pool,count,rng,band,zoom){
- const copy=pool.slice();
- for(let i=copy.length-1;i>0;i--){
-  const j=Math.floor(rng()*(i+1));
-  [copy[i],copy[j]]=[copy[j],copy[i]];
- }
- return copy.slice(0,count).map(([place,lat,lng])=>({place,band,at:[lat,lng],zoom}));
-}
-function buildQuestions(){
- const rng=createRng(dailySeed());
- return [
-   ...pickRandom(placePools.british,2,rng,'BRITAIN & IRELAND · EASY',5),
-   ...pickRandom(placePools.european,1,rng,'EUROPE · MEDIUM',4),
-   ...pickRandom(placePools.worldMedium,2,rng,'WORLD · HARD',3),
-   ...pickRandom(placePools.extreme,1,rng,'WORLD · VERY HARD',2)
- ];
-}
-let questions=buildQuestions();
-const $=id=>document.getElementById(id);
-const neutralMapView={center:[20,0],zoom:2};
-const regionMapViews={
- british:{center:[52.3,-3.8],zoom:5},
- european:{center:[50,15],zoom:4}
-};
-let round=0,score=0,roundScores=[],bestStreak=0,streak=0,guess=null,locked=false,map,guessMarker,answerLayers;
-const scoreLabel=()=>$('score').textContent=String(score).padStart(3,'0');
+    const placePools = {
+      british: [
+        ['Cheltenham', 51.8994, -2.0783], ['Fort William', 56.8198, -5.1052],
+        ['Shrewsbury', 52.7077, -2.7540], ['Whitby', 54.4867, -0.6130],
+        ['Hexham', 54.9710, -2.1010], ['St Ives', 50.2084, -5.4909],
+        ['Truro', 50.2632, -5.0510], ['Penzance', 50.1186, -5.5371],
+        ['Falmouth', 50.1544, -5.0711], ['Wells', 51.2093, -2.6470],
+        ['Frome', 51.2308, -2.3201], ['Salisbury', 51.0688, -1.7945],
+        ['Winchester', 51.0598, -1.3101], ['Arundel', 50.8542, -0.5539],
+        ['Rye', 50.9510, 0.7330], ['Lewes', 50.8730, 0.0118],
+        ['Bakewell', 53.2134, -1.6748], ['Buxton', 53.2574, -1.9110],
+        ['Harrogate', 53.9921, -1.5418], ['Skipton', 53.9617, -2.0170],
+        ['Keswick', 54.6009, -3.1368], ['Oban', 56.4154, -5.4710],
+        ['Pitlochry', 56.7051, -3.7343], ['St Andrews', 56.3398, -2.7967],
+        ['Dumfries', 55.0709, -3.6051], ['Killarney', 52.0599, -9.5044],
+        ['Waterford', 52.2593, -7.1101], ['Sligo', 54.2766, -8.4761],
+        ['Brecon', 51.9461, -3.3889], ['Cirencester', 51.7190, -1.9682],
+        ['Inverness', 57.4778, -4.2247], ['Aberdeen', 57.1497, -2.0943],
+        ['Dundee', 56.4620, -2.9707], ['Perth', 56.3950, -3.4308],
+        ['Stirling', 56.1165, -3.9369], ['Melrose', 55.5988, -2.7219],
+        ['Berwick-upon-Tweed', 55.7707, -2.0054], ['Alnwick', 55.4134, -1.7069],
+        ['Durham', 54.7753, -1.5849], ['Scarborough', 54.2797, -0.4044],
+        ['Ripon', 54.1380, -1.5240], ['York', 53.9591, -1.0815],
+        ['Kendal', 54.3285, -2.7463], ['Lancaster', 54.0466, -2.8007],
+        ['Chester', 53.1934, -2.8931], ['Conwy', 53.2800, -3.8295],
+        ['Aberystwyth', 52.4153, -4.0829], ['Hay-on-Wye', 52.0750, -3.1260],
+        ['Ludlow', 52.3679, -2.7192], ['Stratford-upon-Avon', 52.1917, -1.7083],
+        ['Lincoln', 53.2307, -0.5406], ['Stamford', 52.6524, -0.4789],
+        ['Norwich', 52.6309, 1.2974], ['Bury St Edmunds', 52.2474, 0.7183],
+        ['Canterbury', 51.2802, 1.0789], ['Chichester', 50.8376, -0.7749],
+        ['Dorchester', 50.7112, -2.4412], ['Exeter', 50.7184, -3.5339],
+        ['Dartmouth', 50.3516, -3.5786], ['Westport', 53.8000, -9.5167],
+        ['Belfast', 54.5973, -5.9301], ['Derry', 54.9966, -7.3086],
+        ['Portrush', 55.2039, -6.6525], ['Kilkenny', 52.6541, -7.2448],
+        ['Dingle', 52.1408, -10.2689], ['Kinsale', 51.7059, -8.5222],
+        ['St Davids', 51.8812, -5.2660], ['Tenby', 51.6725, -4.7037],
+        ['Llandudno', 53.3241, -3.8276], ['Caernarfon', 53.1394, -4.2738],
+        ['Gloucester', 51.8642, -2.2382], ['Bath', 51.3758, -2.3599],
+        ['Oxford', 51.7520, -1.2577], ['Cambridge', 52.2053, 0.1218],
+        ['Ely', 52.3994, 0.2624], ['Beverley', 53.8419, -0.4270],
+        ['Carlisle', 54.8925, -2.9329], ['Kirkwall', 58.9810, -2.9597]
+      ],
+      european: [
+        ['Vienna', 48.2082, 16.3738], ['Amsterdam', 52.3676, 4.9041],
+        ['Paris', 48.8566, 2.3522], ['Berlin', 52.5200, 13.4050],
+        ['Madrid', 40.4168, -3.7038], ['Rome', 41.9028, 12.4964],
+        ['Maastricht', 50.8514, 5.6910], ['Ghent', 51.0543, 3.7174],
+        ['Bruges', 51.2093, 3.2247], ['Leuven', 50.8798, 4.7005],
+        ['Utrecht', 52.0907, 5.1214], ['Rotterdam', 51.9244, 4.4777],
+        ['Strasbourg', 48.5734, 7.7521], ['Lyon', 45.7640, 4.8357],
+        ['Turin', 45.0703, 7.6869], ['Bologna', 44.4949, 11.3426],
+        ['Porto', 41.1579, -8.6291], ['Granada', 37.1773, -3.5986],
+        ['Bilbao', 43.2630, -2.9350], ['Zaragoza', 41.6488, -0.8891],
+        ['Seville', 37.3891, -5.9845], ['Cork', 51.8985, -8.4756],
+        ['Galway', 53.2707, -9.0568], ['Bergen', 60.3913, 5.3221],
+        ['Gothenburg', 57.7089, 11.9746], ['Malmö', 55.6050, 13.0038],
+        ['Ljubljana', 46.0569, 14.5058], ['Split', 43.5081, 16.4402],
+        ['Kraków', 50.0647, 19.9450], ['Gdańsk', 54.3520, 18.6466],
+        ['Lisbon', 38.7223, -9.1393], ['Valencia', 39.4699, -0.3763],
+        ['Córdoba', 37.8882, -4.7794], ['Toledo', 39.8628, -4.0273],
+        ['Toulouse', 43.6047, 1.4442], ['Bordeaux', 44.8378, -0.5792],
+        ['Marseille', 43.2965, 5.3698], ['Nice', 43.7102, 7.2620],
+        ['Geneva', 46.2044, 6.1432], ['Zurich', 47.3769, 8.5417],
+        ['Basel', 47.5596, 7.5886], ['Munich', 48.1351, 11.5820],
+        ['Hamburg', 53.5511, 9.9937], ['Cologne', 50.9375, 6.9603],
+        ['Dresden', 51.0504, 13.7373], ['Salzburg', 47.8095, 13.0550],
+        ['Innsbruck', 47.2692, 11.4041], ['Prague', 50.0755, 14.4378],
+        ['Budapest', 47.4979, 19.0402], ['Bratislava', 48.1486, 17.1077],
+        ['Florence', 43.7696, 11.2558], ['Venice', 45.4408, 12.3155],
+        ['Naples', 40.8518, 14.2681], ['Palermo', 38.1157, 13.3615],
+        ['Athens', 37.9838, 23.7275], ['Thessaloniki', 40.6401, 22.9444],
+        ['Dubrovnik', 42.6507, 18.0944], ['Tallinn', 59.4370, 24.7536],
+        ['Riga', 56.9496, 24.1052], ['Vilnius', 54.6872, 25.2797],
+        ['Oslo', 59.9139, 10.7522], ['Stockholm', 59.3293, 18.0686],
+        ['Copenhagen', 55.6761, 12.5683], ['Helsinki', 60.1699, 24.9384],
+        ['Reykjavik', 64.1466, -21.9426], ['Brussels', 50.8503, 4.3517],
+        ['Antwerp', 51.2194, 4.4025], ['Luxembourg City', 49.6116, 6.1319],
+        ['Bern', 46.9480, 7.4474], ['Milan', 45.4642, 9.1900],
+        ['Verona', 45.4384, 10.9916], ['Siena', 43.3188, 11.3308],
+        ['Zagreb', 45.8150, 15.9819], ['Belgrade', 44.7866, 20.4489],
+        ['Sofia', 42.6977, 23.3219], ['Bucharest', 44.4268, 26.1025],
+        ['Warsaw', 52.2297, 21.0122], ['Wrocław', 51.1079, 17.0385]
+      ],
+      worldMedium: [
+        ['Mexico City', 19.4326, -99.1332], ['Guadalajara', 20.6597, -103.3496],
+        ['Monterrey', 25.6866, -100.3161], ['Havana', 23.1136, -82.3666],
+        ['Panama City', 8.9824, -79.5199], ['San José', 9.9281, -84.0907],
+        ['Quito', -0.1807, -78.4678], ['Guayaquil', -2.1709, -79.9224],
+        ['Lima', -12.0464, -77.0428], ['Montevideo', -34.9011, -56.1645],
+        ['Buenos Aires', -34.6037, -58.3816], ['São Paulo', -23.5505, -46.6333],
+        ['Rio de Janeiro', -22.9068, -43.1729], ['Salvador', -12.9777, -38.5016],
+        ['Recife', -8.0476, -34.8770], ['Brasília', -15.7939, -47.8828],
+        ['Nairobi', -1.2921, 36.8219], ['Kampala', 0.3476, 32.5825],
+        ['Dar es Salaam', -6.7924, 39.2083], ['Accra', 5.6037, -0.1870],
+        ['Abidjan', 5.3600, -4.0083], ['Dakar', 14.7167, -17.4677],
+        ['Johannesburg', -26.2041, 28.0473], ['Cape Town', -33.9249, 18.4241],
+        ['Casablanca', 33.5731, -7.5898], ['Tunis', 36.8065, 10.1815],
+        ['Cairo', 30.0444, 31.2357], ['Dubai', 25.2048, 55.2708],
+        ['Amman', 31.9539, 35.9106], ['Muscat', 23.5880, 58.3829],
+        ['Bogotá', 4.7110, -74.0721], ['Medellín', 6.2476, -75.5658],
+        ['Cartagena', 10.3910, -75.4794], ['Santiago', -33.4489, -70.6693],
+        ['Valparaíso', -33.0472, -71.6127], ['Mendoza', -32.8895, -68.8458],
+        ['Marrakech', 31.6295, -7.9811], ['Fez', 34.0181, -5.0078],
+        ['Algiers', 36.7538, 3.0588], ['Alexandria', 31.2001, 29.9187],
+        ['Beirut', 33.8938, 35.5018], ['Jerusalem', 31.7683, 35.2137],
+        ['Doha', 25.2854, 51.5310], ['Riyadh', 24.7136, 46.6753],
+        ['Istanbul', 41.0082, 28.9784], ['Ankara', 39.9334, 32.8597],
+        ['Tehran', 35.6892, 51.3890], ['Mumbai', 19.0760, 72.8777],
+        ['New Delhi', 28.6139, 77.2090], ['Bengaluru', 12.9716, 77.5946],
+        ['Bangkok', 13.7563, 100.5018], ['Singapore', 1.3521, 103.8198],
+        ['Kuala Lumpur', 3.1390, 101.6869], ['Jakarta', -6.2088, 106.8456],
+        ['Manila', 14.5995, 120.9842], ['Ho Chi Minh City', 10.8231, 106.6297],
+        ['Seoul', 37.5665, 126.9780], ['Tokyo', 35.6762, 139.6503],
+        ['Sydney', -33.8688, 151.2093], ['Auckland', -36.8485, 174.7633],
+        ['Toronto', 43.6532, -79.3832], ['Montreal', 45.5017, -73.5673],
+        ['Vancouver', 49.2827, -123.1207], ['Chicago', 41.8781, -87.6298],
+        ['New Orleans', 29.9511, -90.0715], ['San Francisco', 37.7749, -122.4194],
+        ['Oaxaca', 17.0732, -96.7266], ['Arequipa', -16.4090, -71.5375],
+        ['Caracas', 10.4806, -66.9036], ['Belo Horizonte', -19.9167, -43.9345],
+        ['Durban', -29.8587, 31.0218], ['Lagos', 6.5244, 3.3792],
+        ['Luxor', 25.6872, 32.6396], ['Jeddah', 21.4858, 39.1925],
+        ['Hanoi', 21.0285, 105.8542], ['Taipei', 25.0330, 121.5654],
+        ['Osaka', 34.6937, 135.5023], ['Melbourne', -37.8136, 144.9631],
+        ['Wellington', -41.2865, 174.7762]
+      ],
+      extreme: [
+        ['Kolkata', 22.5726, 88.3639], ['Addis Ababa', 8.9806, 38.7578],
+        ['Alice Springs', -23.6980, 133.8807], ['Ulaanbaatar', 47.9200, 106.9170],
+        ['Antananarivo', -18.8792, 47.5079], ['Lusaka', -15.3875, 28.3228],
+        ['Windhoek', -22.5609, 17.0658], ['La Paz', -16.4897, -68.1193],
+        ['Cuzco', -13.5319, -71.9675], ['Sucre', -19.0196, -65.2619],
+        ['Tbilisi', 41.7151, 44.8271], ['Yerevan', 40.1792, 44.4991],
+        ['Bishkek', 42.8746, 74.5698], ['Dushanbe', 38.5598, 68.7870],
+        ['Samarkand', 39.6542, 66.9597], ['Mandalay', 21.9588, 96.0891],
+        ['Chiang Mai', 18.7883, 98.9853], ['Pokhara', 28.2096, 83.9856],
+        ['Thimphu', 27.4728, 89.6390], ['Surat', 21.1702, 72.8311],
+        ['Chennai', 13.0827, 80.2707], ['Dhaka', 23.8103, 90.4125],
+        ['Chittagong', 22.3569, 91.7832], ['Kigali', -1.9441, 30.0619],
+        ['Mombasa', -4.0435, 39.6682], ['Maputo', -25.9692, 32.5732],
+        ['Nouakchott', 18.0735, -15.9582], ['Bamako', 12.6392, -8.0029],
+        ['Gaborone', -24.6282, 25.9231], ['Honiara', -9.4456, 159.9729],
+        ['Asmara', 15.3229, 38.9251], ['Djibouti', 11.5721, 43.1456],
+        ['Lilongwe', -13.9626, 33.7741], ['Harare', -17.8252, 31.0335],
+        ['Bulawayo', -20.1325, 28.6265], ['Luanda', -8.8390, 13.2894],
+        ['Libreville', 0.4162, 9.4673], ['Yaoundé', 3.8480, 11.5021],
+        ['Ouagadougou', 12.3714, -1.5197], ['Niamey', 13.5116, 2.1254],
+        ["N'Djamena", 12.1348, 15.0557], ['Baku', 40.4093, 49.8671],
+        ['Ashgabat', 37.9601, 58.3261], ['Tashkent', 41.2995, 69.2401],
+        ['Almaty', 43.2220, 76.8512], ['Astana', 51.1694, 71.4491],
+        ['Irkutsk', 52.2870, 104.3050], ['Yakutsk', 62.0355, 129.6755],
+        ['Vladivostok', 43.1155, 131.8855], ['Harbin', 45.8038, 126.5350],
+        ['Kashgar', 39.4704, 75.9897], ['Lhasa', 29.6500, 91.1000],
+        ['Luang Prabang', 19.8833, 102.1347], ['Vientiane', 17.9757, 102.6331],
+        ['Phnom Penh', 11.5564, 104.9282], ['Yogyakarta', -7.7956, 110.3695],
+        ['Makassar', -5.1477, 119.4327], ['Kuching', 1.5533, 110.3592],
+        ['Port Moresby', -9.4438, 147.1803], ['Suva', -18.1248, 178.4501],
+        ['Bujumbura', -3.3614, 29.3599], ['Juba', 4.8594, 31.5713],
+        ['Bangui', 4.3947, 18.5582], ['Brazzaville', -4.2634, 15.2429],
+        ['Kinshasa', -4.4419, 15.2663], ['Conakry', 9.6412, -13.5784],
+        ['Freetown', 8.4657, -13.2317], ['Monrovia', 6.3156, -10.8074],
+        ['Banjul', 13.4549, -16.5790], ['Praia', 14.9331, -23.5133],
+        ['Paramaribo', 5.8520, -55.2038], ['Georgetown', 6.8013, -58.1551],
+        ['Asunción', -25.2637, -57.5759], ['Punta Arenas', -53.1638, -70.9171],
+        ['Ushuaia', -54.8019, -68.3030], ['Nuuk', 64.1814, -51.6941],
+        ['Tórshavn', 62.0079, -6.7910], ['Dili', -8.5569, 125.5603]
+      ]
+    };
+    function dailySeed() {
+      const today = new Date();
+      return today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate();
+    }
+    function createRng(seed) {
+      let state = seed >>> 0;
+      return () => {
+        state = (state + 0x6d2b79f5) | 0;
+        let t = Math.imul(state ^ (state >>> 15), 1 | state);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function pickRandom(pool, count, rng, band, zoom) {
+      const copy = pool.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, count).map(([place, lat, lng]) => ({ place, band, at: [lat, lng], zoom }));
+    }
+    function buildQuestions() {
+      const rng = createRng(dailySeed());
+      return [
+        ...pickRandom(placePools.british, 2, rng, 'BRITAIN & IRELAND · EASY', 5),
+        ...pickRandom(placePools.european, 1, rng, 'EUROPE · MEDIUM', 4),
+        ...pickRandom(placePools.worldMedium, 2, rng, 'WORLD · HARD', 3),
+        ...pickRandom(placePools.extreme, 1, rng, 'WORLD · VERY HARD', 2)
+      ];
+    }
+    let questions = buildQuestions();
+    const $ = id => document.getElementById(id);
+    const neutralMapView = { center: [20, 0], zoom: 2 };
+    const regionMapViews = {
+      british: { center: [52.3, -3.8], zoom: 5 },
+      european: { center: [50, 15], zoom: 4 }
+    };
+    let round = 0, score = 0, roundScores = [], bestStreak = 0, streak = 0, guess = null, locked = false, map, guessMarker, answerLayers;
+    const scoreLabel = () => $('score').textContent = String(score).padStart(3, '0');
 
-function initMap(){
- map=L.map('leafletMap',{zoomControl:false,scrollWheelZoom:true,minZoom:2,maxZoom:12,worldCopyJump:false,maxBoundsViscosity:1,attributionControl:true}).setView(neutralMapView.center,neutralMapView.zoom);
- constrainMapToOneWorld();
- map.on('resize',event=>constrainMapToOneWorld(event.newSize.x));
- map.attributionControl.setPrefix('');
- L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}',{
-   attribution:'Tiles &copy; Esri',
-   maxNativeZoom:13,
-   maxZoom:12,
-   noWrap:true
- }).addTo(map);
- drawGraticule();
- answerLayers=L.layerGroup().addTo(map);
- map.on('click',event=>{if(!locked)setGuess(event.latlng)});
- $('zoomIn').addEventListener('click',()=>map.zoomIn());
- $('zoomOut').addEventListener('click',()=>map.zoomOut());
- $('resetMap').addEventListener('click',()=>focusQuestion());
-}
-function constrainMapToOneWorld(width=map.getSize().x){
- const minZoom=Math.max(2,Math.ceil(Math.log2(width/256)));
- map.setMinZoom(minZoom);
- map.setMaxBounds(L.latLngBounds([[-85.05112878,-180],[85.05112878,180]]));
-}
-function drawGraticule(){
- const lines=L.layerGroup();
- for(let longitude=-180;longitude<=180;longitude+=30)lines.addLayer(L.polyline([[-82,longitude],[82,longitude]],{color:'#b9c8ca',weight:.6,opacity:.6,interactive:false}));
- for(let latitude=-60;latitude<=60;latitude+=20)lines.addLayer(L.polyline([[latitude,-180],[latitude,180]],{color:'#b9c8ca',weight:.6,opacity:.6,interactive:false}));
- lines.addTo(map);
-}
-function focusQuestion(){
- const q=questions[round];
- const region=q?.band.startsWith('BRITAIN')?'british':q?.band.startsWith('EUROPE')?'european':null;
- const view=region?regionMapViews[region]:neutralMapView;
- map.setView(view.center,view.zoom,{animate:true});
-}
-function loadRound(){
- if(round>=questions.length){finish();return}
- guess=null;locked=false;if(guessMarker){map.removeLayer(guessMarker);guessMarker=null}answerLayers.clearLayers();$('scorePopup').hidden=true;$('actionButton').disabled=true;
- const q=questions[round];focusQuestion();$('roundNumber').textContent=String(round+1).padStart(2,'0');$('difficulty').textContent=q.band;$('question').textContent=q.place;$('questionHint').textContent='Tap the map to place your guess.';$('questionKicker').textContent='FIND THE PLACE';$('progressFill').style.width=((round+1)/questions.length*100)+'%';scoreLabel();$('footerTip').textContent='Drag to explore · scroll or use + / − to zoom.';$('actionButton').innerHTML='PLACE YOUR PIN <span>↗</span>';map.invalidateSize();
-}
-function setGuess(latlng){
- guess=latlng;if(guessMarker)map.removeLayer(guessMarker);
- guessMarker=L.circleMarker(latlng,{radius:7,color:'#fffefa',weight:2.5,fillColor:'#e66d43',fillOpacity:1}).addTo(map);
- $('actionButton').disabled=false;toast('PIN DROPPED · LOCK IT IN');
-}
-function wrapLongitude(longitude){return ((longitude+180)%360+360)%360-180}
-function distanceKm(from,to){
- const radians=degrees=>degrees*Math.PI/180;
- const lat1=radians(from.lat),lat2=radians(to.lat),dLat=lat2-lat1;
- const dLng=radians(wrapLongitude(to.lng-from.lng));
- const haversine=Math.sin(dLat/2)**2+Math.cos(lat1)*Math.cos(lat2)*Math.sin(dLng/2)**2;
- return 6371.0088*2*Math.atan2(Math.sqrt(haversine),Math.sqrt(1-haversine));
-}
-function submit(){
- if(round>=questions.length){round=0;score=0;roundScores=[];streak=0;scoreLabel();loadRound();return}
- if(locked){round++;loadRound();return}if(!guess)return;
- locked=true;const q=questions[round],answer=L.latLng(q.at),scoringGuess=L.latLng(guess.lat,wrapLongitude(guess.lng)),km=distanceKm(scoringGuess,answer),earned=Math.max(0,Math.round(1000*Math.exp(-km/1200)));score+=earned;roundScores.push(earned);streak=km<100?streak+1:0;bestStreak=Math.max(bestStreak,streak);scoreLabel();$('streakValue').textContent=bestStreak;
- answerLayers.addLayer(L.polyline([scoringGuess,answer],{color:'#e66d43',weight:2,dashArray:'4 5',opacity:.85}));
- answerLayers.addLayer(L.circleMarker(answer,{radius:8,color:'#fffefa',weight:3,fillColor:'#183d34',fillOpacity:1}));
- const distanceText=km<1?'under 1 km':`${Math.round(km).toLocaleString()} km`;
- $('question').textContent=q.place;$('questionKicker').textContent=earned>800?'SPOT ON':earned>450?'NICE WORK':'GOOD EXPLORING';$('questionHint').textContent=`${distanceText} away · +${earned} points`;
- $('scorePopup').innerHTML=`<span class="score-popup-label">ROUND SCORE</span><strong>+${earned.toLocaleString()}</strong><p>${distanceText} from ${q.place}</p><span class="score-popup-total">DAILY TOTAL ${score.toLocaleString()} / 6,000</span>`;$('scorePopup').hidden=false;
- $('footerTip').textContent=earned>800?'A lovely bit of map knowledge.':'The answer is marked in deep green.';$('actionButton').innerHTML=round===questions.length-1?'SEE YOUR RESULTS <span>↗</span>':'NEXT PLACE <span>↗</span>';
-}
-function finish(){const pct=Math.round(score/(questions.length*1000)*100);$('roundNumber').textContent='06';$('difficulty').textContent='DAILY EDITION · COMPLETE';$('questionKicker').textContent='THAT’S A WRAP';$('question').textContent=pct>80?'Worldly-wise.':pct>50?'A fine journey.':'There’s always somewhere new.';$('questionHint').textContent=`You scored ${score.toLocaleString()} out of 6,000. Come back tomorrow for a new route.`;$('footerTip').textContent='Thanks for taking the scenic route.';$('scorePopup').innerHTML=`<span class="score-popup-label">DAILY RESULT</span><strong>${score.toLocaleString()} / 6,000</strong><p>${pct}% of the day’s points</p>`;$('scorePopup').hidden=false;$('actionButton').innerHTML='PLAY AGAIN <span>↻</span>';locked=true;answerLayers.clearLayers();if(guessMarker)map.removeLayer(guessMarker);$('progressFill').style.width='100%';}
-let toastTimer;function toast(message){const el=$('mapToast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),900)}
-mapInit();
-function mapInit(){
- $('actionButton').addEventListener('click',submit);
- $('helpButton').addEventListener('click',()=>$('helpDialog').showModal());
- $('closeDialog').addEventListener('click',()=>$('helpDialog').close());
- $('gotIt').addEventListener('click',()=>$('helpDialog').close());
- $('shareButton').addEventListener('click',async()=>{const dateText=$('dateLabel').textContent;const lines=[`I scored ${score.toLocaleString()} / ${(questions.length*1000).toLocaleString()} on Ed’s Urban Geography Quiz (${dateText}).`];if(roundScores.length)lines.push(roundScores.map((pts,i)=>`R${i+1}: ${pts.toLocaleString()}`).join(' · '));lines.push('Can you beat me?');const message=lines.join('\n');try{await navigator.clipboard.writeText(message);$('shareButton').textContent='COPIED TO CLIPBOARD ✓';setTimeout(()=>$('shareButton').textContent='SHARE RESULTS ↗',1800)}catch{$('shareButton').textContent=message}});
- const now=new Date();$('dateLabel').textContent=now.toLocaleDateString('en-GB',{day:'2-digit',month:'short'}).toUpperCase();
- try{initMap();loadRound()}catch(error){
-   console.error('Map failed to initialize:',error);
-   $('questionKicker').textContent='MAP UNAVAILABLE';
-   $('question').textContent='The map could not be loaded.';
-   $('questionHint').textContent='Reload the page to try again.';
-   $('footerTip').textContent='Check your connection and reload the page.';
-   $('actionButton').disabled=true;
- }
-}
+    function initMap() {
+      map = L.map('leafletMap', { zoomControl: false, scrollWheelZoom: true, minZoom: 2, maxZoom: 12, worldCopyJump: false, maxBoundsViscosity: 1, attributionControl: true }).setView(neutralMapView.center, neutralMapView.zoom);
+      constrainMapToOneWorld();
+      map.on('resize', event => constrainMapToOneWorld(event.newSize.x));
+      map.attributionControl.setPrefix('');
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri',
+        maxNativeZoom: 13,
+        maxZoom: 12,
+        noWrap: true
+      }).addTo(map);
+      drawGraticule();
+      answerLayers = L.layerGroup().addTo(map);
+      map.on('click', event => { if (!locked) setGuess(event.latlng) });
+      $('zoomIn').addEventListener('click', () => map.zoomIn());
+      $('zoomOut').addEventListener('click', () => map.zoomOut());
+      $('resetMap').addEventListener('click', () => focusQuestion());
+    }
+    function constrainMapToOneWorld(width = map.getSize().x) {
+      const minZoom = Math.max(2, Math.ceil(Math.log2(width / 256)));
+      map.setMinZoom(minZoom);
+      map.setMaxBounds(L.latLngBounds([[-85.05112878, -180], [85.05112878, 180]]));
+    }
+    function drawGraticule() {
+      const lines = L.layerGroup();
+      for (let longitude = -180; longitude <= 180; longitude += 30)lines.addLayer(L.polyline([[-82, longitude], [82, longitude]], { color: '#b9c8ca', weight: .6, opacity: .6, interactive: false }));
+      for (let latitude = -60; latitude <= 60; latitude += 20)lines.addLayer(L.polyline([[latitude, -180], [latitude, 180]], { color: '#b9c8ca', weight: .6, opacity: .6, interactive: false }));
+      lines.addTo(map);
+    }
+    function focusQuestion() {
+      const q = questions[round];
+      const region = q?.band.startsWith('BRITAIN') ? 'british' : q?.band.startsWith('EUROPE') ? 'european' : null;
+      const view = region ? regionMapViews[region] : neutralMapView;
+      map.setView(view.center, view.zoom, { animate: true });
+    }
+    function loadRound() {
+      if (round >= questions.length) { finish(); return }
+      guess = null; locked = false; if (guessMarker) { map.removeLayer(guessMarker); guessMarker = null } answerLayers.clearLayers(); $('scorePopup').hidden = true; $('actionButton').disabled = true;
+      const q = questions[round]; focusQuestion(); $('roundNumber').textContent = String(round + 1).padStart(2, '0'); $('difficulty').textContent = q.band; $('question').textContent = q.place; $('questionHint').textContent = 'Tap the map to place your guess.'; $('questionKicker').textContent = 'FIND THE PLACE'; $('progressFill').style.width = ((round + 1) / questions.length * 100) + '%'; scoreLabel(); $('footerTip').textContent = 'Drag to explore · scroll or use + / − to zoom.'; $('actionButton').innerHTML = 'PLACE YOUR PIN <span>↗</span>'; map.invalidateSize();
+    }
+    function setGuess(latlng) {
+      guess = latlng; if (guessMarker) map.removeLayer(guessMarker);
+      guessMarker = L.circleMarker(latlng, { radius: 7, color: '#fffefa', weight: 2.5, fillColor: '#e66d43', fillOpacity: 1 }).addTo(map);
+      $('actionButton').disabled = false; toast('PIN DROPPED · LOCK IT IN');
+    }
+    function wrapLongitude(longitude) { return ((longitude + 180) % 360 + 360) % 360 - 180 }
+    function distanceKm(from, to) {
+      const radians = degrees => degrees * Math.PI / 180;
+      const lat1 = radians(from.lat), lat2 = radians(to.lat), dLat = lat2 - lat1;
+      const dLng = radians(wrapLongitude(to.lng - from.lng));
+      const haversine = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) ** 2;
+      return 6371.0088 * 2 * Math.atan2(Math.sqrt(haversine), Math.sqrt(1 - haversine));
+    }
+    function submit() {
+      if (round >= questions.length) { round = 0; score = 0; roundScores = []; streak = 0; scoreLabel(); loadRound(); return }
+      if (locked) { round++; loadRound(); return } if (!guess) return;
+      locked = true; const q = questions[round], answer = L.latLng(q.at), scoringGuess = L.latLng(guess.lat, wrapLongitude(guess.lng)), km = distanceKm(scoringGuess, answer), earned = Math.max(0, Math.round(1000 * Math.exp(-km / 1200))); score += earned; roundScores.push(earned); streak = km < 100 ? streak + 1 : 0; bestStreak = Math.max(bestStreak, streak); scoreLabel(); $('streakValue').textContent = bestStreak;
+      answerLayers.addLayer(L.polyline([scoringGuess, answer], { color: '#e66d43', weight: 2, dashArray: '4 5', opacity: .85 }));
+      answerLayers.addLayer(L.circleMarker(answer, { radius: 8, color: '#fffefa', weight: 3, fillColor: '#183d34', fillOpacity: 1 }));
+      const distanceText = km < 1 ? 'under 1 km' : `${Math.round(km).toLocaleString()} km`;
+      $('question').textContent = q.place; $('questionKicker').textContent = earned > 800 ? 'SPOT ON' : earned > 450 ? 'NICE WORK' : 'GOOD EXPLORING'; $('questionHint').textContent = `${distanceText} away · +${earned} points`;
+      $('scorePopup').innerHTML = `<span class="score-popup-label">ROUND SCORE</span><strong>+${earned.toLocaleString()}</strong><p>${distanceText} from ${q.place}</p><span class="score-popup-total">DAILY TOTAL ${score.toLocaleString()} / 6,000</span>`; $('scorePopup').hidden = false;
+      $('footerTip').textContent = earned > 800 ? 'A lovely bit of map knowledge.' : 'The answer is marked in deep green.'; $('actionButton').innerHTML = round === questions.length - 1 ? 'SEE YOUR RESULTS <span>↗</span>' : 'NEXT PLACE <span>↗</span>';
+    }
+    function finish() { const pct = Math.round(score / (questions.length * 1000) * 100); $('roundNumber').textContent = '06'; $('difficulty').textContent = 'DAILY EDITION · COMPLETE'; $('questionKicker').textContent = 'THAT’S A WRAP'; $('question').textContent = pct > 80 ? 'Worldly-wise.' : pct > 50 ? 'A fine journey.' : 'There’s always somewhere new.'; $('questionHint').textContent = `You scored ${score.toLocaleString()} out of 6,000. Come back tomorrow for a new route.`; $('footerTip').textContent = 'Thanks for taking the scenic route.'; $('scorePopup').innerHTML = `<span class="score-popup-label">DAILY RESULT</span><strong>${score.toLocaleString()} / 6,000</strong><p>${pct}% of the day’s points</p>`; $('scorePopup').hidden = false; $('actionButton').innerHTML = 'PLAY AGAIN <span>↻</span>'; locked = true; answerLayers.clearLayers(); if (guessMarker) map.removeLayer(guessMarker); $('progressFill').style.width = '100%'; }
+    let toastTimer; function toast(message) { const el = $('mapToast'); el.textContent = message; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 900) }
+    mapInit();
+    function mapInit() {
+      $('actionButton').addEventListener('click', submit);
+      $('helpButton').addEventListener('click', () => $('helpDialog').showModal());
+      $('closeDialog').addEventListener('click', () => $('helpDialog').close());
+      $('gotIt').addEventListener('click', () => $('helpDialog').close());
+      $('shareButton').addEventListener('click', async () => { const dateText = $('dateLabel').textContent; const lines = [`I scored ${score.toLocaleString()} / ${(questions.length * 1000).toLocaleString()} on Ed’s Urban Geography Quiz (${dateText}).`]; if (roundScores.length) lines.push(roundScores.map((pts, i) => `R${i + 1}: ${pts.toLocaleString()}`).join(' · ')); lines.push('Can you beat me?', window.location.href); const message = lines.join('\n'); try { await navigator.clipboard.writeText(message); $('shareButton').textContent = 'COPIED TO CLIPBOARD ✓'; setTimeout(() => $('shareButton').textContent = 'SHARE RESULTS ↗', 1800) } catch { $('shareButton').textContent = message } });
+      const now = new Date(); $('dateLabel').textContent = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }).toUpperCase();
+      try { initMap(); loadRound() } catch (error) {
+        console.error('Map failed to initialize:', error);
+        $('questionKicker').textContent = 'MAP UNAVAILABLE';
+        $('question').textContent = 'The map could not be loaded.';
+        $('questionHint').textContent = 'Reload the page to try again.';
+        $('footerTip').textContent = 'Check your connection and reload the page.';
+        $('actionButton').disabled = true;
+      }
+    }
 
-</script>
+  </script>
 </body>
+
 </html>

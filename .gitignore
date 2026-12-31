@@ -1,0 +1,15 @@
+# Jekyll generated output and caches
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+
+# Bundler / Ruby
+vendor/
+.bundle/
+
+# macOS
+.DS_Store
+
+# Editors
+.vscode/
