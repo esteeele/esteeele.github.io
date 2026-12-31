@@ -1,3 +1,11 @@
+---
+layout: post
+title:  "I am not Nietzsche's Last Man"
+date:   2026-12-08 12:00:18 +0000
+categories: [personal]
+---
+
+
 > "What is love? What is creation? What is longing? What is a star? — so asks the Last Man, and blinks."
 > 
 > "We have invented happiness" say the Last Men, and they blink.  
