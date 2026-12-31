@@ -35,10 +35,13 @@ plugins:
 header_pages:
   - about.markdown
 
+include:
+  - _web_projects
+
 project_pages:
-  - mars.html
-  - ego-free-journal.html
-  - urban-geography-quiz.html
+  - _web_projects/mars.html
+  - _web_projects/ego-free-journal.html
+  - _web_projects/urban-geography-quiz.html
 
 minima:
   skin: solarized-light
